@@ -1,0 +1,128 @@
+# EMBEDDING - stack completo in Docker (uso locale).
+# Prima del primo avvio:  .\scripts\init-secrets.ps1   (Windows)   oppure   ./scripts/init-secrets.sh
+# Avvio:                  docker compose up -d --build
+# Le porte sono pubblicate solo su 127.0.0.1: nulla e' raggiungibile dalla rete locale.
+
+name: embedding
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: embedding
+      POSTGRES_USER: embedding
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U embedding -d embedding"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+    # nessuna porta pubblicata: solo il backend e pgAdmin raggiungono il database
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD_FILE: /run/secrets/pgadmin_password
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    secrets:
+      - pgadmin_password
+    volumes:
+      - pgadmin:/var/lib/pgadmin
+      - ./infra/pgadmin/servers.json:/pgadmin4/servers.json:ro
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [backend]
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.5
+    restart: unless-stopped
+    volumes:
+      - qdrant:/qdrant/storage
+    ports:
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"   # REST + dashboard su http://localhost:6333/dashboard
+    networks: [backend]
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/embedding
+      DB_USER: embedding
+      QDRANT_URL: http://qdrant:6333
+      APP_STORAGE_PATH: /data/uploads
+      # openai = embeddings e chat reali; fake = demo senza chiave (vedi README)
+      APP_AI_MODE: ${APP_AI_MODE:-openai}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      PGVECTOR_ITERATIVE_SCAN: "true"
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-5-mini}
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70
+    secrets:
+      # Spring li legge da /run/secrets (configtree): il nome del file e' il nome della proprieta'
+      - source: db_password
+        target: spring.datasource.password
+      - source: openai_api_key
+        target: spring.ai.openai.api-key
+      - source: admin_password
+        target: app.bootstrap.admin-password
+      - source: user_password
+        target: app.bootstrap.user-password
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/readiness"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 40s
+    networks: [backend, frontend]
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [frontend]
+
+networks:
+  backend:
+  frontend:
+
+volumes:
+  pgdata:
+  pgadmin:
+  qdrant:
+  uploads:
+
+secrets:
+  db_password:
+    file: ./secrets/db_password
+  openai_api_key:
+    file: ./secrets/openai_api_key
+  admin_password:
+    file: ./secrets/admin_password
+  user_password:
+    file: ./secrets/user_password
+  pgadmin_password:
+    file: ./secrets/pgadmin_password

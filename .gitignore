@@ -1,0 +1,24 @@
+# segreti e configurazione locale: non vanno mai pubblicati
+secrets/
+.env
+.env.*
+!.env.example
+
+# build e dipendenze
+**/target/
+**/node_modules/
+**/dist/
+backend/data/
+
+# editor, sistema operativo, log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+# pacchetti e file temporanei di lavoro
+*.tgz
+_to_delete/
+~$*

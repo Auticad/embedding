@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBEDDING · pipeline RAG didattica, in locale</title>
+<meta name="description" content="App didattica RAG in locale: carica documenti, chatta con citazioni delle fonti, esplora i chunk in una mappa 3D. Spring Boot, pgvector, Qdrant, React.">
+<meta property="og:title" content="EMBEDDING · pipeline RAG didattica, in locale">
+<meta property="og:description" content="Carica documenti, chatta con citazioni delle fonti, esplora i chunk in una mappa 3D.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://auticad.github.io/embedding/img/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root { --accent: #e6a817; --ink: #1c1c1c; --muted: #5f5f5f; --line: #e7e2d6; }
+* { box-sizing: border-box; }
+html { background: #fff; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.62; }
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; background: #fff; }
+.cover { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 24px; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.cover h1 { font-size: 48px; line-height: 1.1; margin: 10px 0 10px; color: var(--accent); font-weight: 700; }
+.subtitle { font-size: 19px; margin: 0 0 14px; }
+.buttons a { display: inline-block; margin: 4px 10px 4px 0; padding: 7px 16px; border: 1px solid var(--accent); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 3px; }
+.buttons a.primary { background: var(--accent); color: #fff; }
+.buttons a:hover { background: #fffdf0; color: var(--ink); }
+.buttons a.primary:hover { background: #cf9712; color: #fff; }
+h2 { font-size: 25px; line-height: 1.25; color: var(--accent); margin: 44px 0 14px; font-weight: 700; }
+h3 { font-size: 17px; margin: 0 0 4px; font-weight: 600; }
+p { margin: 0 0 14px; }
+a { color: #8a6200; }
+code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: .88em; background: #f0ede8; color: #8b4513; padding: 1px 5px; border-radius: 3px; }
+pre { background: #fffdf0; border-left: 3px solid var(--accent); padding: 12px 16px; overflow-x: auto; font-family: "IBM Plex Mono", Consolas, monospace; font-size: 13.5px; line-height: 1.5; margin: 0 0 16px; white-space: pre-wrap; }
+.hero { margin: 0 0 8px; }
+.hero img, figure img { width: 100%; height: auto; border: 1px solid var(--line); display: block; }
+figure { margin: 0 0 26px; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.feat { border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 12px 16px; margin: 0 0 12px; background: #fffdf0; }
+.feat p { margin: 0; }
+.warn { background: #fff8e1; border-left: 3px solid var(--accent); padding: 12px 16px; margin: 0 0 16px; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 15px; }
+th { background: #fff; color: var(--accent); text-align: left; border-bottom: 2px solid var(--accent); padding: 6px 10px; }
+td { border-bottom: 1px solid var(--line); padding: 6px 10px; vertical-align: top; }
+ul { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+@media print { .hero img, figure img { break-inside: avoid; } pre { white-space: pre-wrap; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+<div class="kicker">Progetto didattico · open source · MIT</div>
+<h1>EMBEDDING</h1>
+<p class="subtitle">Una pipeline RAG completa, in locale: carichi i documenti, li trasformi in vettori, li interroghi con un chatbot che cita le fonti e li esplori in una mappa 3D.</p>
+<p class="buttons">
+<a class="primary" href="https://github.com/Auticad/embedding">Codice su GitHub</a>
+<a href="#avvio">Avvio rapido</a>
+<a href="#guide">Guide tecniche</a>
+</p>
+</header>
+
+<div class="hero"><img src="img/05-mappa-3d.png" alt="Mappa 3D dei chunk, con il passaggio selezionato sotto la mappa"></div>
+<p style="font-size:14px;color:#5f5f5f">Mappa 3D dei chunk: ogni punto è un frammento di testo, i collegamenti uniscono i più simili. Il passaggio selezionato si legge sotto la mappa.</p>
+
+<h2>Cosa fa</h2>
+<div class="feat"><h3>Anteprima prima di elaborare</h3><p>Chunk, token e costo stimato dell'embedding prima di spendere un centesimo; la pipeline poi avanza in diretta.</p></div>
+<div class="feat"><h3>Chat con citazioni</h3><p>Risposte in Markdown che citano i passaggi con pulsanti numerati: un clic apre la fonte. Gli strumenti del modello sono di sola lettura.</p></div>
+<div class="feat"><h3>Mappa 3D e mappa per significato</h3><p>Vedi dove stanno i chunk nello spazio dei significati e scegli tu gli assi con due frasi come poli (sperimentale, con diciotto esempi spiegati).</p></div>
+<div class="feat"><h3>pgvector e Qdrant a confronto</h3><p>PostgreSQL è la fonte di verità, Qdrant l'indice secondario. Benchmark di richiamo e latenza, valutazione del recupero con Hit@k e MRR.</p></div>
+
+<h2>Screenshot</h2>
+<figure><img src="img/01-documenti.png" alt="Elenco dei documenti caricati"><figcaption>Documenti: elenco, stato e numero di chunk.</figcaption></figure>
+<figure><img src="img/02-anteprima.png" alt="Anteprima prima dell'elaborazione"><figcaption>Anteprima: chunk, token e costo stimato prima di elaborare.</figcaption></figure>
+<figure><img src="img/03-pipeline.png" alt="Pipeline di elaborazione in diretta"><figcaption>Pipeline in diretta, con avanzamento in streaming.</figcaption></figure>
+<figure><img src="img/04-chat.png" alt="Chat con risposta in Markdown e fonti"><figcaption>Chat: risposta in Markdown con citazioni cliccabili.</figcaption></figure>
+<figure><img src="img/06-mappa-significato.png" alt="Mappa per significato con tre assi"><figcaption>Mappa per significato: assi definiti da poli in testo libero.</figcaption></figure>
+<figure><img src="img/07-admin.png" alt="Pannello di amministrazione"><figcaption>Admin: indice vettoriale, benchmark e valutazione.</figcaption></figure>
+<div class="warn">Gli screenshot usano sei documenti d'esempio scritti per il progetto e la <strong>modalità demo</strong> senza chiave OpenAI: le risposte sono estratti dei passaggi e la qualità del recupero non è rappresentativa.</div>
+
+<h2 id="avvio">Avvio rapido</h2>
+<p>Serve Docker con Compose. La chiave OpenAI è facoltativa: senza, l'app parte in modalità demo.</p>
+<pre>git clone https://github.com/Auticad/embedding.git
+cd embedding
+./scripts/init-secrets.sh        # Windows: .\scripts\init-secrets.ps1
+docker compose up -d --build</pre>
+<p>Poi apri <code>http://localhost:3000</code>. Le password di <code>admin</code> e <code>user</code> sono in <code>secrets/</code>. Il README spiega configurazione, modalità demo e test.</p>
+
+<h2>Architettura in breve</h2>
+<table>
+<thead><tr><th>Livello</th><th>Tecnologie</th></tr></thead>
+<tbody>
+<tr><td>Backend</td><td>Java 21, Spring Boot 4.2, Spring AI 2.1, Flyway</td></tr>
+<tr><td>Dati</td><td>PostgreSQL 17 + pgvector (HNSW coseno, 1536 dimensioni), Qdrant</td></tr>
+<tr><td>Front-end</td><td>React 19, TypeScript, Tabler, three.js, react-markdown</td></tr>
+<tr><td>Modelli</td><td>OpenAI oppure modalità demo locale</td></tr>
+<tr><td>Infrastruttura</td><td>Docker Compose, nginx, pgAdmin, Docker secrets</td></tr>
+</tbody>
+</table>
+
+<h2 id="guide">Guide tecniche</h2>
+<p>Documentazione in italiano, una guida per ogni parte del progetto.</p>
+<ul>
+<li><a href="00-piano-e-decisioni.html">Parte 0 · Piano e decisioni</a></li>
+<li><a href="01-architettura-e-database.html">Parte 1 · Architettura e database</a></li>
+<li><a href="02-backend-ingestione-e-chat.html">Parte 2 · Backend: ingestione, ricerca, chat</a></li>
+<li><a href="03-frontend-tabler.html">Parte 3 · Front-end Tabler</a></li>
+<li><a href="04-qdrant-benchmark-valutazione.html">Parte 4 · Qdrant, benchmark, valutazione</a></li>
+<li><a href="05-docker-avvio-verifiche.html">Parte 5 · Docker, avvio, verifiche</a></li>
+<li><a href="06-mappa-per-significato.html">Parte 6 · Mappa per significato (sperimentale)</a></li>
+<li><a href="07-pubblicazione-github.html">Parte 7 · Pubblicazione su GitHub</a></li>
+</ul>
+
+<h2>Limiti</h2>
+<div class="warn">Progetto <strong>didattico per uso locale</strong>: due utenti, nessuna esposizione su internet prevista. La qualità del recupero con embedding OpenAI e la mappa per significato con modelli reali sono da misurare sui propri documenti. L'elenco completo è nel <a href="https://github.com/Auticad/embedding#stato-delle-verifiche">README</a>.</div>
+
+<footer>EMBEDDING · licenza MIT · <a href="https://github.com/Auticad/embedding">github.com/Auticad/embedding</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "EMBEDDING (pgvector)",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "embedding",
+      "Username": "embedding",
+      "SSLMode": "prefer",
+      "Comment": "La password e' nel file secrets/db_password"
+    }
+  }
+}

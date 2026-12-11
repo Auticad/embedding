@@ -1,0 +1,86 @@
+spring:
+  application:
+    name: embedding
+  config:
+    # Docker secrets: ogni file in /run/secrets/ diventa una proprieta' (nome file = nome proprieta').
+    import: "optional:configtree:/run/secrets/"
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/embedding}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      embedding:
+        model: text-embedding-3-small
+        dimensions: 1536
+      chat:
+        model: ${OPENAI_CHAT_MODEL:gpt-5-mini}
+
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  # openai = embeddings e chat OpenAI; fake = modalita' demo senza chiave (embedding lessicale locale, risposte estrattive)
+  ai:
+    mode: ${APP_AI_MODE:openai}
+    embedding-model: text-embedding-3-small
+    embedding-version: 1
+    # prezzo di text-embedding-3-small in dollari per milione di token (solo per la stima mostrata in anteprima)
+    embedding-price-per-million-tokens: 0.02
+  storage:
+    path: ${APP_STORAGE_PATH:./data/uploads}
+  ingestion:
+    chunk-tokens: 500
+    overlap-tokens: 80
+    embed-batch-size: 32
+    staged-ttl-hours: 24
+  retrieval:
+    top-k: 6
+    # soglia di similarita' coseno sotto la quale non si chiama il modello (ipotesi da tarare con il set di valutazione)
+    min-score: 0.25
+    history-messages: 6
+  pgvector:
+    # richiede pgvector >= 0.8 (immagine pgvector/pgvector consigliata); false con versioni precedenti
+    iterative-scan: ${PGVECTOR_ITERATIVE_SCAN:true}
+    ef-search: 80
+  qdrant:
+    base-url: ${QDRANT_URL:http://localhost:6333}
+    collection: embedding_chunks
+    api-key: ${QDRANT_API_KEY:}
+  bootstrap:
+    admin-username: admin
+    admin-password: ${APP_ADMIN_PASSWORD:}
+    user-username: user
+    user-password: ${APP_USER_PASSWORD:}
+  security:
+    login-max-attempts: 5
+    login-window-minutes: 10
+    chat-per-minute: 20
+    upload-per-minute: 10
+  map:
+    max-nodes: 3000

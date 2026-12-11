@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qdrant, benchmark e valutazione · EMBEDDING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #e6a817;
+  --ink: #1c1c1c;
+  --muted: #5f5f5f;
+  --line: #e7e2d6;
+}
+* { box-sizing: border-box; }
+html { background: #fff; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+}
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; background: #fff; }
+
+.cover { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 20px; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.cover h1 { font-size: 38px; line-height: 1.15; margin: 10px 0 10px; color: var(--accent); font-weight: 700; text-wrap: balance; }
+.subtitle { font-size: 18px; margin: 0 0 8px; color: var(--ink); }
+.meta { font-size: 13px; color: var(--muted); margin: 0; }
+
+.series { font-size: 13px; margin: 0 0 20px; }
+.series a, .series .here { display: inline-block; margin: 0 14px 4px 0; }
+.series a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.series a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+.series .here { font-weight: 600; color: var(--ink); border-bottom: 2px solid var(--accent); }
+
+.toc { background: #fffdf0; border-left: 3px solid var(--accent); padding: 14px 20px; margin: 0 0 32px; }
+.toc-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.toc ol { margin: 0; padding-left: 22px; }
+.toc li { margin: 2px 0; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { border-bottom: 1px solid var(--accent); }
+
+h2 { font-size: 25px; line-height: 1.25; color: var(--accent); margin: 48px 0 14px; padding-top: 6px; font-weight: 700; }
+h2 .num { display: inline-block; min-width: 34px; margin-right: 6px; font-family: "IBM Plex Mono", Consolas, monospace; font-weight: 600; }
+h3 { font-size: 18px; margin: 28px 0 8px; font-weight: 600; }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+a { color: #8a6200; }
+strong { font-weight: 600; }
+
+.summary { background: #fffdf0; border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 16px 20px; margin: 0 0 28px; }
+.summary p:last-child { margin-bottom: 0; }
+.summary .label-inline { font-weight: 700; color: var(--accent); }
+
+code {
+  font-family: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  font-size: .88em;
+  background: #f0ede8;
+  color: #8b4513;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.code { margin: 0 0 18px; break-inside: avoid; }
+.code .label {
+  display: inline-block;
+  background: #f5edd8;
+  color: #5c4a14;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-left: 3px solid var(--accent);
+}
+pre {
+  margin: 0;
+  background: #fffdf0;
+  border-left: 3px solid var(--accent);
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.5;
+  tab-size: 4;
+}
+pre code { background: none; color: #000; padding: 0; font-size: inherit; border-radius: 0; text-decoration: none; }
+pre .k { color: #b8860b; font-weight: 600; }
+pre .s { color: #2e7d32; }
+pre .n { color: #b85c00; }
+pre .v { color: #6a1b9a; font-style: italic; }
+pre .c { color: #6a6a6a; font-style: italic; }
+pre .f { color: #1565c0; }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; break-inside: avoid; }
+thead th { background: var(--accent); color: #1c1c1c; text-align: left; padding: 8px 10px; font-weight: 600; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fffdf5; }
+td code { white-space: nowrap; }
+
+.callout { padding: 12px 16px; margin: 0 0 18px; border-left: 3px solid; break-inside: avoid; }
+.callout p:last-child { margin-bottom: 0; }
+.callout.warn { background: #fff8e1; border-color: #e6a817; }
+.callout.ok { background: #e8f5e9; border-color: #2e7d32; }
+.callout .t { font-weight: 700; }
+
+ol.steps { list-style: none; counter-reset: step; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 0 0 14px; }
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 28px; height: 28px; line-height: 28px; text-align: center;
+  background: var(--accent); color: #1c1c1c; font-weight: 700; border-radius: 50%;
+  font-family: "IBM Plex Mono", Consolas, monospace; font-size: 14px;
+}
+ol.steps > li > .code, ol.steps > li > p { margin-bottom: 10px; }
+
+.diagram {
+  font-family: "IBM Plex Mono", Consolas, monospace; font-size: 13px; line-height: 1.45;
+  background: #fffdf0; border: 1px solid var(--line); padding: 14px 16px; margin: 0 0 18px; white-space: pre; overflow-x: auto; color: #000;
+  break-inside: avoid;
+}
+.opinion { border-top: 3px solid var(--accent); margin-top: 48px; padding-top: 4px; }
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .page { padding: 24px 16px 56px; }
+  .cover h1 { font-size: 30px; }
+  h2 { font-size: 22px; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  body { font-size: 11pt; }
+  .page { max-width: none; padding: 0 12mm; }
+  .series, footer .series { display: none; }
+  pre { white-space: pre-wrap; word-break: break-word; overflow: visible; font-size: 9.5pt; }
+  .diagram { white-space: pre-wrap; }
+  .code, table, .callout, .summary, .toc, ol.steps > li { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  a { color: #000; text-decoration: none; }
+  pre code, pre code * { text-decoration: none; }
+  thead th, .toc, .summary, pre, .callout, .code .label, ol.steps > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+<div class="kicker">EMBEDDING · Parte 4 · Qdrant, benchmark, valutazione</div>
+<h1>Qdrant, benchmark e valutazione</h1>
+<p class="subtitle">Come confrontare gli indici e misurare la qualità del recupero.</p>
+<p class="meta">pgvector HNSW · Qdrant v1.15 · Hit@k · MRR · dicembre 2026</p>
+</header>
+<nav class="series"><a href="00-piano-e-decisioni.html">Parte 0 · Piano e decisioni</a><a href="01-architettura-e-database.html">Parte 1 · Architettura e database</a><a href="02-backend-ingestione-e-chat.html">Parte 2 · Backend: ingestione, ricerca, chat</a><a href="03-frontend-tabler.html">Parte 3 · Front-end Tabler</a><span class="here">Parte 4 · Qdrant, benchmark, valutazione</span><a href="05-docker-avvio-verifiche.html">Parte 5 · Docker, avvio, verifiche</a><a href="06-mappa-per-significato.html">Parte 6 · Mappa per significato (sperimentale)</a><a href="07-pubblicazione-github.html">Parte 7 · Pubblicazione su GitHub</a></nav>
+<nav class="toc"><div class="toc-title">Indice</div><ol><li><a href="#s1">Indice secondario e interruttore</a></li><li><a href="#s2">Benchmark</a></li><li><a href="#s3">Valutazione del recupero</a></li><li><a href="#s4">Procedura da eseguire sul tuo PC</a></li><li><a href="#s5">Fonti</a></li><li><a href="#s6">Opinione</a></li></ol></nav>
+<div class="summary"><p><span class="label-inline">Sintesi.</span> Questa parte descrive come confrontare pgvector e Qdrant e come valutare la qualità del recupero. Regola: pgvector resta la fonte di verità, Qdrant è un indice secondario selezionabile; le misure usano lo stesso corpus, gli stessi vettori, le stesse query e lo stesso <code>top-k</code>.</p>
+<p>Verificato: benchmark di pgvector e valutazione del recupero (con embedding della demo). <strong>Non verificato: Qdrant in esecuzione</strong>, perché nel mio ambiente non sono riuscito ad avviarlo.</p></div>
+<h2 id="s1"><span class="num">1</span>Indice secondario e interruttore</h2>
+<ul>
+<li>L'interfaccia <code>VectorIndex</code> ha due implementazioni, <code>PgVectorIndex</code> e <code>QdrantIndex</code> (API REST sulla 6333, collezione <code>embedding_chunks</code>, distanza coseno, indici sul payload <code>ownerId</code> e <code>documentId</code>).</li>
+<li><code>VectorRouter</code> sceglie l'indice attivo da <code>app_setting</code>. Se Qdrant non risponde, il passaggio è rifiutato con <code>409</code> e le ricerche restano su pgvector; se cade mentre è attivo, c'è il ripiego automatico su pgvector.</li>
+<li><strong>Doppia scrittura:</strong> con l'opzione attiva i nuovi documenti vanno anche su Qdrant. <strong>Ricostruzione:</strong> ricopia da pgvector tutti i vettori, quindi i due indici hanno gli stessi dati.</li>
+</ul><div class="code"><span class="label">Endpoint admin</span><pre><code>GET  /api/admin/vector/status           stato e conteggi dei due indici
+PUT  /api/admin/vector                  {&quot;active&quot;:&quot;qdrant&quot;,&quot;dualWrite&quot;:true}
+POST /api/admin/vector/reindex-qdrant   ricostruisce Qdrant da pgvector
+POST /api/admin/benchmark               avvia il benchmark (asincrono)
+GET  /api/admin/benchmark               ultimo risultato
+POST /api/admin/eval?k=6                valutazione del recupero</code></pre></div>
+
+<h2 id="s2"><span class="num">2</span>Benchmark</h2>
+<p>Il benchmark misura, per ogni indice: recall@k contro la ricerca esatta in memoria, latenza p50/p95/p99 (vista dall'applicazione, quindi con rete locale e client incluso), e un test di concorrenza con più client paralleli. Per pgvector fa variare <code>ef_search</code> (20, 40, 80, 160, 320).</p>
+<ul>
+<li><strong>Dati sintetici:</strong> vettori a 1536 dimensioni in 15 cluster, per misurare la scala senza spendere embedding.</li>
+<li><strong>Dati reali:</strong> i chunk già indicizzati.</li>
+</ul><table><thead><tr><th>Prova (pgvector, solo locale)</th><th>Risultato</th></tr></thead><tbody><tr><td>3000 vettori sintetici, 100 query, top-10</td><td>recall@10 = 100% a tutti gli <code>ef_search</code> provati</td></tr><tr><td>Latenza p50 / p95 / p99 a <code>ef_search</code> = 80</td><td>7,6 ms / 9,4 ms / 11,4 ms</td></tr><tr><td>4 client paralleli</td><td>circa 214 query/s, p50 16,8 ms</td></tr></tbody></table>
+<div class="callout warn"><p><span class="t">Come leggere questi numeri.</span> Un recall del 100% con soli 3000 vettori è atteso: a questa scala l'indice approssimato non sbaglia quasi mai, e la ricerca esatta costa circa 4 ms. Il confronto tra pgvector e Qdrant diventa significativo con decine o centinaia di migliaia di vettori. Per questo il benchmark ha la modalità sintetica con dimensione regolabile.</p></div>
+
+<h2 id="s3"><span class="num">3</span>Valutazione del recupero</h2>
+<p>Il pannello "Valutazione del recupero" esegue 36 domande sul corso (20 sulle lezioni L3-L20 più 16 aggiunte quando il corso è passato a 20 lezioni, L1-L20), ciascuna con il documento (o i documenti) atteso, e calcola <strong>Hit@1, Hit@3, Hit@6</strong> e <strong>MRR</strong> (media del reciproco della posizione del primo risultato corretto). Le domande il cui documento non è stato caricato vengono saltate. Le domande sono in <code>backend/src/main/resources/eval/questions.json</code> e si possono modificare.</p><table><thead><tr><th>Metrica</th><th>Valore misurato (prima versione: 20 domande, 8 lezioni)</th><th>Modello</th></tr></thead><tbody><tr><td>Hit@1</td><td>75%</td><td>embedding lessicale della demo</td></tr><tr><td>Hit@3</td><td>85%</td><td>idem</td></tr><tr><td>Hit@6</td><td>95%</td><td>idem</td></tr><tr><td>MRR</td><td>0,83</td><td>idem</td></tr></tbody></table>
+<p>Le cifre qui sopra sono della prima prova, con le 20 domande originali sulle sole 8 lezioni caricate allora. <strong>Con le 36 domande e le 20 lezioni vanno rimisurate</strong>: premi di nuovo il pulsante nel pannello Admin. Rileggendo il testo delle lezioni ho corretto le etichette di alcune domande: «le quattro strade per dare memoria a un LLM» compare 1 volta in L16, 2 in L18 e 5 in L19, quindi i documenti attesi sono ora tutti e tre; lo stesso vale per useEffect e useState (L9, L12, L14) e per la struttura delle cartelle (L11, L12). Una parte della debolezza misurata allora dipendeva quindi da etichette troppo strette, non dal recupero. Con embedding semantici veri ci si aspetta un miglioramento, ma <strong>non l'ho misurato</strong>.</p><div class="callout warn"><p><span class="t">Limite del metodo.</span> Misura solo se il documento giusto compare tra i primi risultati, non la qualità della risposta generata né la precisione del passaggio. Trentasei domande scritte da me su un corpus noto, con etichette basate su un conteggio di parole chiave nel testo, sono un controllo di regressione, non una valutazione statistica.</p></div>
+
+<h2 id="s4"><span class="num">4</span>Procedura da eseguire sul tuo PC</h2>
+<ol class="steps">
+<li><p>Avvia i servizi con Docker e carica le lezioni dalla schermata Documenti.</p></li>
+<li><p>In Admin esegui la valutazione e annota Hit@k e MRR con <code>text-embedding-3-small</code>.</p></li>
+<li><p>Fai la ricostruzione di Qdrant da pgvector e controlla che i conteggi coincidano.</p></li>
+<li><p>Esegui il benchmark sintetico con 50.000 e poi 200.000 vettori; esegui anche quello sui dati reali.</p></li>
+<li><p>Passa a Qdrant con l'interruttore e ripeti la valutazione: i risultati devono essere quasi uguali.</p></li>
+</ol>
+
+<h2 id="s5"><span class="num">5</span>Fonti</h2>
+<ul><li><a href="https://qdrant.tech/documentation/">Qdrant – documentazione</a></li><li><a href="https://github.com/pgvector/pgvector#hnsw">pgvector – HNSW</a></li></ul>
+<div class="opinion"><h2 id="s6"><span class="num">6</span>Opinione</h2>
+<p>A questa scala non ci sono motivi prestazionali per preferire Qdrant: pgvector è più semplice, transazionale e già in uso. Qdrant ha senso qui come esercizio, e il benchmark sintetico con molti vettori è l'unico modo onesto per vedere differenze. Fino a quando non avrai provato Qdrant con <code>docker compose</code>, tratta il suo codice come scritto e coperto solo dal percorso "non raggiungibile → ripiego".</p></div>
+<footer><nav class="series"><a href="00-piano-e-decisioni.html">Parte 0 · Piano e decisioni</a><a href="01-architettura-e-database.html">Parte 1 · Architettura e database</a><a href="02-backend-ingestione-e-chat.html">Parte 2 · Backend: ingestione, ricerca, chat</a><a href="03-frontend-tabler.html">Parte 3 · Front-end Tabler</a><span class="here">Parte 4 · Qdrant, benchmark, valutazione</span><a href="05-docker-avvio-verifiche.html">Parte 5 · Docker, avvio, verifiche</a><a href="06-mappa-per-significato.html">Parte 6 · Mappa per significato (sperimentale)</a><a href="07-pubblicazione-github.html">Parte 7 · Pubblicazione su GitHub</a></nav><p>EMBEDDING · guida tecnica · dicembre 2026</p></footer>
+</div>
+</body>
+</html>

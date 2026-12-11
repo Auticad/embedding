@@ -1,0 +1,234 @@
+[
+  {
+    "q": "Quando conviene usare Flexbox e quando CSS Grid?",
+    "docs": [
+      "L3."
+    ]
+  },
+  {
+    "q": "Come funziona la proprieta justify-content in Flexbox?",
+    "docs": [
+      "L3."
+    ]
+  },
+  {
+    "q": "A cosa serve l'hook useEffect in React?",
+    "docs": [
+      "L9.",
+      "L12.",
+      "L14."
+    ]
+  },
+  {
+    "q": "Cos'e il Virtual DOM e perche rende React veloce?",
+    "docs": [
+      "L9."
+    ]
+  },
+  {
+    "q": "Come si gestisce lo stato di un componente con useState?",
+    "docs": [
+      "L9.",
+      "L12.",
+      "L14."
+    ]
+  },
+  {
+    "q": "Come si organizza la cartella di un progetto full stack con frontend e backend?",
+    "docs": [
+      "L11.",
+      "L12."
+    ]
+  },
+  {
+    "q": "Perche un LLM non accumula conoscenza in modo persistente?",
+    "docs": [
+      "L16."
+    ]
+  },
+  {
+    "q": "Quali sono le quattro strade per dare memoria e contesto a un LLM?",
+    "docs": [
+      "L16.",
+      "L18.",
+      "L19."
+    ]
+  },
+  {
+    "q": "Come si usa EmbeddingModel in Spring AI?",
+    "docs": [
+      "L17."
+    ]
+  },
+  {
+    "q": "Cos'e il VectorStore in Spring AI e come si configura?",
+    "docs": [
+      "L17.",
+      "L18.",
+      "L19."
+    ]
+  },
+  {
+    "q": "Cos'e il chunking dei documenti e a cosa serve l'overlap?",
+    "docs": [
+      "L17.",
+      "L18."
+    ]
+  },
+  {
+    "q": "Come si avvia PostgreSQL con pgvector tramite Docker?",
+    "docs": [
+      "L17.",
+      "L18."
+    ]
+  },
+  {
+    "q": "Cosa sono gli Advisor in Spring AI?",
+    "docs": [
+      "L18."
+    ]
+  },
+  {
+    "q": "Come funziona il tool calling con ChatClient?",
+    "docs": [
+      "L18."
+    ]
+  },
+  {
+    "q": "Cosa sono i guardrail di un chatbot RAG?",
+    "docs": [
+      "L18.",
+      "L17."
+    ]
+  },
+  {
+    "q": "Cos'e un client MCP e come si usa in Spring AI?",
+    "docs": [
+      "L18."
+    ]
+  },
+  {
+    "q": "Che cos'e la LLM Wiki proposta da Karpathy?",
+    "docs": [
+      "L19."
+    ]
+  },
+  {
+    "q": "Come si usa Obsidian per costruire la LLM Wiki?",
+    "docs": [
+      "L19."
+    ]
+  },
+  {
+    "q": "Come funziona il meccanismo di self-attention nel transformer?",
+    "docs": [
+      "L20."
+    ]
+  },
+  {
+    "q": "A cosa serve la funzione softmax nel transformer?",
+    "docs": [
+      "L20."
+    ]
+  },
+  {
+    "q": "A cosa serve il meta tag viewport nel design responsive?",
+    "docs": [
+      "L4."
+    ]
+  },
+  {
+    "q": "Come funzionano le media query per adattare il layout ai dispositivi mobile?",
+    "docs": [
+      "L4."
+    ]
+  },
+  {
+    "q": "Che differenza c'e tra pseudo-classi e pseudo-elementi in CSS?",
+    "docs": [
+      "L5."
+    ]
+  },
+  {
+    "q": "Come si usano map, filter e reduce sugli array in JavaScript?",
+    "docs": [
+      "L7."
+    ]
+  },
+  {
+    "q": "Cos'e Vite e perche si usa per creare un progetto React?",
+    "docs": [
+      "L8.",
+      "L9.",
+      "L12."
+    ]
+  },
+  {
+    "q": "Come si configurano le rotte con React Router?",
+    "docs": [
+      "L10.",
+      "L14."
+    ]
+  },
+  {
+    "q": "Come si genera il progetto backend con Spring Initializr?",
+    "docs": [
+      "L12."
+    ]
+  },
+  {
+    "q": "Come si crea una VPS e ci si collega con SSH?",
+    "docs": [
+      "L15."
+    ]
+  },
+  {
+    "q": "Come si configura Nginx con HTTPS e Certbot?",
+    "docs": [
+      "L15."
+    ]
+  },
+  {
+    "q": "Come si fa un commit e un push con Git?",
+    "docs": [
+      "L13."
+    ]
+  },
+  {
+    "q": "Come funziona l'autenticazione con JWT tra frontend e backend?",
+    "docs": [
+      "L14.",
+      "L18."
+    ]
+  },
+  {
+    "q": "Come si gestisce la memoria della conversazione con ChatMemory?",
+    "docs": [
+      "L18."
+    ]
+  },
+  {
+    "q": "Cos'e il prompt caching?",
+    "docs": [
+      "L18."
+    ]
+  },
+  {
+    "q": "Come si usano modelli locali con Ollama?",
+    "docs": [
+      "L18."
+    ]
+  },
+  {
+    "q": "Cos'e un idea file e quali sono le operazioni ingest, query e lint?",
+    "docs": [
+      "L19."
+    ]
+  },
+  {
+    "q": "Come si crea un'animazione tecnica con Manim?",
+    "docs": [
+      "L19."
+    ]
+  }
+]

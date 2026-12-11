@@ -1,0 +1,270 @@
+[
+  {
+    "id": "mappa-generale",
+    "title": "Mappa generale del corso",
+    "level": "base",
+    "goal": "Vedere in un colpo solo le grandi aree delle 20 lezioni: stile, programmazione, lato browser contro lato server, intelligenza artificiale.",
+    "axes": [
+      {
+        "negative": "linguaggi di markup e stile: HTML, CSS, layout e pseudo-classi",
+        "positive": "programmazione: JavaScript, React, Java e Spring Boot"
+      },
+      {
+        "negative": "codice che gira nel browser: interfaccia, componenti e pagine",
+        "positive": "codice che gira sul server: database, API, deploy e infrastruttura"
+      },
+      {
+        "negative": "sviluppo di applicazioni web tradizionali",
+        "positive": "intelligenza artificiale: LLM, RAG, embedding e transformer"
+      }
+    ],
+    "expect": "Su X le lezioni L1-L5 (HTML e CSS) a sinistra e L6-L12 (JavaScript, React, Spring) a destra. Su Y le lezioni L9-L10 sul lato browser e L12, L14, L15 sul lato server; L11 e L14, che trattano frontend e backend insieme, vicino allo zero. Su Z le lezioni L16-L20 a destra.",
+    "caution": "Tre assi insieme mostrano ciascuno poca varianza. X e Y non sono indipendenti (il CSS è solo frontend): una correlazione moderata è normale. Se la mappa è confusa, passa agli esempi a un asse."
+  },
+  {
+    "id": "frontend-backend",
+    "title": "Frontend contro backend",
+    "level": "base",
+    "goal": "Il confronto più classico: ciò che si vede nel browser contro ciò che gira sul server.",
+    "axes": [
+      {
+        "negative": "pagine e interfacce nel browser: HTML, CSS, React e routing",
+        "positive": "server, Spring Boot, database MySQL, API REST e DTO"
+      }
+    ],
+    "expect": "L1-L10 a sinistra. L12 (entity, repository, service, controller) a destra, con L15 (server su VPS). L11 e L14 vicino allo zero perché coprono entrambi i lati.",
+    "caution": "Con un solo asse i punti si dispongono su una retta: è la lettura più chiara per confrontare lezioni."
+  },
+  {
+    "id": "web-ai",
+    "title": "Dal web all'intelligenza artificiale",
+    "level": "base",
+    "goal": "Misurare la distanza tra i due blocchi del corso: sviluppo web (L1-L15) e LLM, RAG e transformer (L16-L20).",
+    "axes": [
+      {
+        "negative": "sviluppo di applicazioni web tradizionali",
+        "positive": "intelligenza artificiale generativa e modelli linguistici"
+      }
+    ],
+    "expect": "È l'esempio con più probabilità di funzionare: L1-L15 a sinistra, L16-L20 a destra, con L18-L20 più estreme. Se qui non vedi una separazione netta, il problema è nell'embedding e non nei poli.",
+    "caution": "Usalo come prova di sanità prima degli altri esempi. L15 (deploy su VPS) parla di server, non di AI: deve restare a sinistra."
+  },
+  {
+    "id": "struttura-stile",
+    "title": "Struttura contro stile",
+    "level": "base",
+    "goal": "Dentro il blocco HTML/CSS: la struttura del documento contro il suo aspetto.",
+    "axes": [
+      {
+        "negative": "struttura del documento: tag HTML, head, body e tag semantici",
+        "positive": "aspetto visivo: flexbox, grid, colori, responsive e pseudo-classi"
+      }
+    ],
+    "expect": "L2 (anatomia della pagina e tag semantici) a sinistra; L3, L4 e L5 (layout, responsive, pseudo-classi) a destra; L1 in mezzo perché introduce sia HTML sia CSS.",
+    "caution": "Lezioni dello stesso argomento generale: la separazione sarà minore rispetto a web contro AI."
+  },
+  {
+    "id": "concetto-pratica",
+    "title": "Concetto contro pratica",
+    "level": "intermedio",
+    "goal": "Cambiare criterio: non l'argomento ma il tipo di testo, spiegazione teorica o istruzioni operative.",
+    "axes": [
+      {
+        "negative": "definizioni, principi, motivazioni e perché si fa così",
+        "positive": "istruzioni passo passo, configurazione, codice e comandi"
+      }
+    ],
+    "expect": "L12 e L15, che sono guide procedurali (la L12 lo dichiara nel titolo), dovrebbero andare verso destra; L19 e L20, più concettuali, verso sinistra. Dentro ogni lezione le introduzioni a sinistra e i blocchi di codice a destra.",
+    "caution": "Gli embedding catturano soprattutto l'argomento, meno la forma: aspettati una separazione più debole che nell'esempio web contro AI."
+  },
+  {
+    "id": "js-linguaggio-strumenti",
+    "title": "JavaScript: linguaggio contro strumenti",
+    "level": "intermedio",
+    "goal": "Distinguere due lezioni consecutive su JavaScript: la sintassi e l'ecosistema.",
+    "axes": [
+      {
+        "negative": "sintassi del linguaggio: array, oggetti, funzioni e cicli (map, filter, reduce)",
+        "positive": "ecosistema e strumenti: Node.js, npm, package.json e Vite"
+      }
+    ],
+    "expect": "L7 (metodi degli array, 9 volte .reduce nel testo) a sinistra; L8 (Node.js, npm, Vite: 27 volte Vite) a destra; L6 vicino a L7; L9 in posizione intermedia.",
+    "caution": "Test di risoluzione fine: lezioni vicine per argomento. Valuta la differenza tra le medie dei due documenti, non il singolo punto."
+  },
+  {
+    "id": "react-pagina-rotte",
+    "title": "React: pagina contro navigazione",
+    "level": "intermedio",
+    "goal": "Separare due lezioni su React: i componenti di una pagina e la navigazione tra pagine.",
+    "axes": [
+      {
+        "negative": "componenti React: JSX, props, hook e stato di una pagina",
+        "positive": "navigazione: React Router, rotte e Single Page Application"
+      }
+    ],
+    "expect": "L9 a sinistra, L10 (23 volte React Router nel testo) a destra; L12 e L14 (che usano le rotte dentro un'applicazione completa) in posizione intermedia.",
+    "caution": "La L9 introduce anche il concetto di SPA: alcuni suoi chunk si sposteranno verso destra."
+  },
+  {
+    "id": "sviluppo-deploy",
+    "title": "Sviluppo contro deploy",
+    "level": "intermedio",
+    "goal": "Dal codice dell'applicazione al server in produzione.",
+    "axes": [
+      {
+        "negative": "scrivere il codice dell'applicazione: entity, controller, componenti e chiamate API",
+        "positive": "mettere online un server: VPS, SSH, firewall, Nginx, systemd e HTTPS"
+      }
+    ],
+    "expect": "L15 nettamente a destra (SSH 29 volte, Nginx 33, Certbot 9); L12 e L14 a sinistra; L13 (Git) probabilmente al centro.",
+    "caution": "Ottimo esempio per vedere una lezione quasi isolata dal resto del corpus: i suoi chunk dovrebbero formare un gruppo compatto."
+  },
+  {
+    "id": "git",
+    "title": "Una lezione trasversale: Git e GitHub",
+    "level": "intermedio",
+    "goal": "Isolare la lezione L13, una delle più brevi (circa 1400 parole), dedicata a un tema che torna solo di passaggio.",
+    "axes": [
+      {
+        "negative": "versionamento del codice: Git, GitHub, commit, push e repository",
+        "positive": "sviluppo dell'applicazione: componenti, backend e database"
+      }
+    ],
+    "expect": "I chunk di L13 a sinistra, pochi e ben separati. Qualche chunk di L15 (clonazione del repository sul server) e di L19 (git commit) può seguirli.",
+    "caution": "Una lezione breve produce pochi punti: guarda i singoli chunk invece del colore del documento."
+  },
+  {
+    "id": "rag-recupero-generazione",
+    "title": "RAG: recupero contro generazione",
+    "level": "intermedio",
+    "goal": "Separare le due metà di un sistema RAG: trovare i frammenti giusti e costruire la risposta.",
+    "axes": [
+      {
+        "negative": "chunking, embedding, indice vettoriale e ricerca per similarità",
+        "positive": "system prompt, memoria della conversazione e risposta del chatbot"
+      }
+    ],
+    "expect": "L17 (EmbeddingModel 24 volte, VectorStore 48, pgvector 51) a sinistra; L18 (system prompt, ChatMemory 50 volte, advisor 136) a destra; L16 in posizione intermedia.",
+    "caution": "Le due lezioni sono consecutive e descrivono lo stesso sistema: una parziale sovrapposizione è normale. Poli lunghi e specifici funzionano meglio di poli di una parola."
+  },
+  {
+    "id": "risposte-azioni",
+    "title": "Risposte contro azioni (agenti)",
+    "level": "intermedio",
+    "goal": "Dal chatbot che risponde con i documenti all'agente che compie azioni con strumenti.",
+    "axes": [
+      {
+        "negative": "il chatbot risponde usando solo i documenti: recupero e generazione",
+        "positive": "il chatbot compie azioni: tool calling, ToolContext, MCP, email e automazioni n8n"
+      }
+    ],
+    "expect": "La sezione 6 di L18 (strumenti, ToolContext 36 volte, MCP 67) a destra; L17 a sinistra; L19 in posizione intermedia.",
+    "caution": "Riguarda una sezione della L18, non l'intera lezione: i chunk della L18 si distribuiranno su tutto l'asse."
+  },
+  {
+    "id": "cloud-locale",
+    "title": "Modelli in cloud contro modelli locali",
+    "level": "intermedio",
+    "goal": "Un tema trattato in una sola sezione: dove gira il modello.",
+    "axes": [
+      {
+        "negative": "modelli in cloud con chiave API e provider esterni",
+        "positive": "modelli locali con Ollama e Docker Model Runner"
+      }
+    ],
+    "expect": "I chunk della sezione 3 di L18 (Ollama 24 volte nella lezione) a destra; la L16 (ottenere le chiavi API) a sinistra.",
+    "caution": "Come per l'esempio precedente, la separazione riguarda poche decine di chunk."
+  },
+  {
+    "id": "transformer-applicazione",
+    "title": "Dentro il transformer contro usarlo",
+    "level": "intermedio",
+    "goal": "Distinguere la comprensione del modello dalla sua integrazione in un'applicazione.",
+    "axes": [
+      {
+        "negative": "come funziona un transformer: token, self-attention, multi-head, feed-forward e pesi",
+        "positive": "come usare un LLM in un'applicazione: Spring AI, ChatClient, advisor e chatbot"
+      }
+    ],
+    "expect": "L20 a sinistra; L16 e L18 a destra. La sezione 2 di L18 (ripasso di token ed embedding) dovrebbe avvicinarsi al lato sinistro, perché riprende concetti che la L20 approfondisce.",
+    "caution": "Buon candidato per mostrare che anche lezioni sullo stesso tema generale (AI) si separano se i poli sono scelti bene."
+  },
+  {
+    "id": "rag-wiki",
+    "title": "Due memorie per un LLM: RAG contro Wiki",
+    "level": "avanzato",
+    "goal": "Confrontare le due strategie di memoria del corso: recuperare frammenti da un database vettoriale oppure mantenere una wiki di pagine curate.",
+    "axes": [
+      {
+        "negative": "frammenti recuperati da un database vettoriale per similarità",
+        "positive": "pagine di conoscenza organizzate, collegate e riscritte nel tempo (wiki)"
+      },
+      {
+        "negative": "conoscenza indicizzata una volta e interrogata quando serve",
+        "positive": "conoscenza compilata e aggiornata di continuo dall'LLM"
+      }
+    ],
+    "expect": "L17 a sinistra e L19 (Obsidian 81 volte, idea file 15, ingest 47) a destra sul primo asse. L18 (2.5) e L19 (2.2) contengono entrambe «Le quattro strade per dare memoria a un LLM»: quei chunk dovrebbero stare vicini tra loro e vicino allo zero. Il secondo asse è volutamente vicino al primo: serve a vedere se aggiunge informazione o se compare l'avviso di correlazione.",
+    "caution": "Se l'avviso compare, tieni un solo asse: è il comportamento corretto, non un errore."
+  },
+  {
+    "id": "sicurezza",
+    "title": "Sicurezza, un tema trasversale",
+    "level": "avanzato",
+    "goal": "Cercare un concetto che attraversa lezioni diverse: la sicurezza.",
+    "axes": [
+      {
+        "negative": "funzionamento normale del sistema e funzionalità",
+        "positive": "sicurezza: permessi OAuth2, Spring Security, guardrail, prompt injection e hardening"
+      }
+    ],
+    "expect": "Le sezioni 7 e 8 di L18 (OAuth2, SafeGuardAdvisor) e la sezione sulla sicurezza di L19 a destra. Se la mappa funziona, vanno a destra anche L15 (hardening SSH e firewall) e le parti di L14 sull'autenticazione: è il risultato corretto, perché il significato di «sicurezza» è trasversale.",
+    "caution": "Per un tema che occupa solo parte di più lezioni la varianza spiegata è bassa: guarda i singoli chunk, non la nuvola."
+  },
+  {
+    "id": "autenticazione",
+    "title": "Stessa parola, due contesti: autenticazione",
+    "level": "avanzato",
+    "goal": "Verificare se gli embedding distinguono il contesto: «autenticazione» compare nella L14 (web app) e nella L18 (chatbot).",
+    "axes": [
+      {
+        "negative": "autenticazione di un utente in una web app: login e JWT tra React e Spring Boot",
+        "positive": "permessi di un chatbot: OAuth2, ToolContext e memoria legata all'utente"
+      }
+    ],
+    "expect": "I chunk di L14 (JWT 73 volte) a sinistra; quelli di L18 (OAuth2, ToolContext) a destra, anche se entrambi usano il vocabolario dell'autenticazione. La L18 cita JWT 24 volte: alcuni suoi chunk resteranno al centro.",
+    "caution": "Test più severo dei precedenti: se i poli condividono molte parole la separazione dipende dal contesto, non dal vocabolario."
+  },
+  {
+    "id": "assi-ridondanti",
+    "title": "Assi ridondanti (esempio da non imitare)",
+    "level": "didattico",
+    "goal": "Provocare l'avviso di assi correlati: due coppie di poli che dicono la stessa cosa con parole diverse.",
+    "axes": [
+      {
+        "negative": "frontend, interfaccia utente e browser",
+        "positive": "backend, server e database"
+      },
+      {
+        "negative": "parte visibile all'utente, schermate e componenti grafici",
+        "positive": "parte nascosta, servizi, API e persistenza"
+      }
+    ],
+    "expect": "Con un embedding reale i due assi dovrebbero risultare fortemente correlati: i punti si dispongono lungo la diagonale tra X e Y e compare l'avviso (soglia |coseno| > 0,5). Il valore dell'esempio sta nel riconoscere il problema.",
+    "caution": "Con l'embedding della demo (lessicale) il coseno tra gli assi è basso (0,08 nella prova) e l'avviso non compare: va provato con OpenAI. Due assi correlati non danno informazione in più; il secondo va sostituito con un criterio indipendente, per esempio concetto contro pratica."
+  },
+  {
+    "id": "poli-simili",
+    "title": "Poli quasi sinonimi (esempio da non imitare)",
+    "level": "didattico",
+    "goal": "Provocare l'avviso di poli troppo simili: se i due estremi si somigliano, l'asse non separa nulla.",
+    "axes": [
+      {
+        "negative": "libreria React per creare interfacce",
+        "positive": "framework React per costruire interfacce utente"
+      }
+    ],
+    "expect": "Somiglianza tra i poli molto alta (oltre 0,85 con embedding reali), avviso visibile e punti addensati vicino allo zero. La differenza tra i poli è piccola, quindi la direzione è instabile e dominata dal rumore.",
+    "caution": "Con l'embedding della demo (lessicale) la somiglianza può risultare bassa anche per frasi simili: l'esempio è pensato per OpenAI."
+  }
+]

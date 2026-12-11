@@ -1,0 +1,40 @@
+name: Segnala un problema
+description: Qualcosa non funziona come descritto
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Non incollare chiavi, password o contenuti di documenti riservati."
+  - type: textarea
+    id: cosa
+    attributes:
+      label: Cosa succede
+      description: Cosa ti aspettavi e cosa è successo invece.
+    validations:
+      required: true
+  - type: textarea
+    id: passi
+    attributes:
+      label: Come riprodurlo
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: modalita
+    attributes:
+      label: Modalità
+      options: [OpenAI, Demo (fake), Non so]
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Sistema operativo e versione di Docker.
+      placeholder: "Windows 11, Docker Desktop 4.x"
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "Output di `docker compose logs backend --tail 80`, senza dati sensibili."
+      render: text

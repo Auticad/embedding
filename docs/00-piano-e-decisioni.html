@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piano e decisioni · EMBEDDING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #e6a817;
+  --ink: #1c1c1c;
+  --muted: #5f5f5f;
+  --line: #e7e2d6;
+}
+* { box-sizing: border-box; }
+html { background: #fff; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+}
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; background: #fff; }
+
+.cover { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 20px; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.cover h1 { font-size: 38px; line-height: 1.15; margin: 10px 0 10px; color: var(--accent); font-weight: 700; text-wrap: balance; }
+.subtitle { font-size: 18px; margin: 0 0 8px; color: var(--ink); }
+.meta { font-size: 13px; color: var(--muted); margin: 0; }
+
+.series { font-size: 13px; margin: 0 0 20px; }
+.series a, .series .here { display: inline-block; margin: 0 14px 4px 0; }
+.series a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.series a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+.series .here { font-weight: 600; color: var(--ink); border-bottom: 2px solid var(--accent); }
+
+.toc { background: #fffdf0; border-left: 3px solid var(--accent); padding: 14px 20px; margin: 0 0 32px; }
+.toc-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.toc ol { margin: 0; padding-left: 22px; }
+.toc li { margin: 2px 0; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { border-bottom: 1px solid var(--accent); }
+
+h2 { font-size: 25px; line-height: 1.25; color: var(--accent); margin: 48px 0 14px; padding-top: 6px; font-weight: 700; }
+h2 .num { display: inline-block; min-width: 34px; margin-right: 6px; font-family: "IBM Plex Mono", Consolas, monospace; font-weight: 600; }
+h3 { font-size: 18px; margin: 28px 0 8px; font-weight: 600; }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+a { color: #8a6200; }
+strong { font-weight: 600; }
+
+.summary { background: #fffdf0; border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 16px 20px; margin: 0 0 28px; }
+.summary p:last-child { margin-bottom: 0; }
+.summary .label-inline { font-weight: 700; color: var(--accent); }
+
+code {
+  font-family: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  font-size: .88em;
+  background: #f0ede8;
+  color: #8b4513;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.code { margin: 0 0 18px; break-inside: avoid; }
+.code .label {
+  display: inline-block;
+  background: #f5edd8;
+  color: #5c4a14;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-left: 3px solid var(--accent);
+}
+pre {
+  margin: 0;
+  background: #fffdf0;
+  border-left: 3px solid var(--accent);
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.5;
+  tab-size: 4;
+}
+pre code { background: none; color: #000; padding: 0; font-size: inherit; border-radius: 0; text-decoration: none; }
+pre .k { color: #b8860b; font-weight: 600; }
+pre .s { color: #2e7d32; }
+pre .n { color: #b85c00; }
+pre .v { color: #6a1b9a; font-style: italic; }
+pre .c { color: #6a6a6a; font-style: italic; }
+pre .f { color: #1565c0; }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; break-inside: avoid; }
+thead th { background: var(--accent); color: #1c1c1c; text-align: left; padding: 8px 10px; font-weight: 600; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fffdf5; }
+td code { white-space: nowrap; }
+
+.callout { padding: 12px 16px; margin: 0 0 18px; border-left: 3px solid; break-inside: avoid; }
+.callout p:last-child { margin-bottom: 0; }
+.callout.warn { background: #fff8e1; border-color: #e6a817; }
+.callout.ok { background: #e8f5e9; border-color: #2e7d32; }
+.callout .t { font-weight: 700; }
+
+ol.steps { list-style: none; counter-reset: step; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 0 0 14px; }
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 28px; height: 28px; line-height: 28px; text-align: center;
+  background: var(--accent); color: #1c1c1c; font-weight: 700; border-radius: 50%;
+  font-family: "IBM Plex Mono", Consolas, monospace; font-size: 14px;
+}
+ol.steps > li > .code, ol.steps > li > p { margin-bottom: 10px; }
+
+.diagram {
+  font-family: "IBM Plex Mono", Consolas, monospace; font-size: 13px; line-height: 1.45;
+  background: #fffdf0; border: 1px solid var(--line); padding: 14px 16px; margin: 0 0 18px; white-space: pre; overflow-x: auto; color: #000;
+  break-inside: avoid;
+}
+.opinion { border-top: 3px solid var(--accent); margin-top: 48px; padding-top: 4px; }
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .page { padding: 24px 16px 56px; }
+  .cover h1 { font-size: 30px; }
+  h2 { font-size: 22px; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  body { font-size: 11pt; }
+  .page { max-width: none; padding: 0 12mm; }
+  .series, footer .series { display: none; }
+  pre { white-space: pre-wrap; word-break: break-word; overflow: visible; font-size: 9.5pt; }
+  .diagram { white-space: pre-wrap; }
+  .code, table, .callout, .summary, .toc, ol.steps > li { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  a { color: #000; text-decoration: none; }
+  pre code, pre code * { text-decoration: none; }
+  thead th, .toc, .summary, pre, .callout, .code .label, ol.steps > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+<div class="kicker">EMBEDDING · Parte 0 · Piano e decisioni</div>
+<h1>Piano e decisioni</h1>
+<p class="subtitle">Perimetro, scelte, criteri di successo e fasi del progetto EMBEDDING.</p>
+<p class="meta">Java 21 · Spring Boot 4.2 · Spring AI 2.1 · PostgreSQL + pgvector · React + Tabler · dicembre 2026</p>
+</header>
+<nav class="series"><span class="here">Parte 0 · Piano e decisioni</span><a href="01-architettura-e-database.html">Parte 1 · Architettura e database</a><a href="02-backend-ingestione-e-chat.html">Parte 2 · Backend: ingestione, ricerca, chat</a><a href="03-frontend-tabler.html">Parte 3 · Front-end Tabler</a><a href="04-qdrant-benchmark-valutazione.html">Parte 4 · Qdrant, benchmark, valutazione</a><a href="05-docker-avvio-verifiche.html">Parte 5 · Docker, avvio, verifiche</a><a href="06-mappa-per-significato.html">Parte 6 · Mappa per significato (sperimentale)</a><a href="07-pubblicazione-github.html">Parte 7 · Pubblicazione su GitHub</a></nav>
+<nav class="toc"><div class="toc-title">Indice</div><ol><li><a href="#s1">Obiettivo e perimetro</a></li><li><a href="#s2">Decisioni prese</a></li><li><a href="#s3">Criteri di successo</a></li><li><a href="#s4">Fasi</a></li><li><a href="#s5">Punti da non dimenticare</a></li><li><a href="#s6">Fonti</a></li><li><a href="#s7">Opinione</a></li></ol></nav>
+<div class="summary"><p><span class="label-inline">Sintesi.</span> EMBEDDING è uno strumento didattico personale: carichi documenti (PDF, HTML, DOCX in italiano), li trasformi in vettori, li interroghi con un chatbot che cita le fonti e li esplori in una mappa 3D. Questa parte raccoglie le decisioni prese, il perimetro, i criteri di successo misurabili e l'ordine delle fasi.</p>
+<p>Il corpus di lavoro sono le lezioni del corso Java di Mincone (L3, L9, L11, L16–L20). Gli utenti sono due, l'esecuzione è solo locale, nessuna fonte esterna al web.</p></div>
+<h2 id="s1"><span class="num">1</span>Obiettivo e perimetro</h2>
+<p>Il progetto serve a imparare e a mostrare, in un repository pubblico, una pipeline RAG completa: ingestione, embedding, indice vettoriale, recupero con controllo di accesso, risposta con citazioni, misura delle prestazioni.</p>
+<ul>
+<li><strong>Corpus:</strong> 21 file DOCX di lezione nella cartella <code>Spiegazioni</code>; nelle prove automatiche ne sono stati usati 8.</li>
+<li><strong>Utenti:</strong> <code>admin</code> e <code>user</code>, con sessione a cookie. Nessuna registrazione pubblica.</li>
+<li><strong>Esecuzione:</strong> Docker Desktop con WSL2, accesso solo da <code>127.0.0.1</code>.</li>
+<li><strong>Fuori perimetro:</strong> ricerca web, strumenti di scrittura, SSO, multi-tenant, deploy pubblico.</li>
+</ul>
+<h2 id="s2"><span class="num">2</span>Decisioni prese</h2>
+<table><thead><tr><th>Tema</th><th>Decisione</th><th>Motivo</th></tr></thead><tbody><tr><td>Autenticazione</td><td>Sessione con cookie e CSRF</td><td>Due utenti e un solo front-end: nessun bisogno di JWT</td></tr><tr><td>Risposta del chatbot</td><td>Streaming del testo (SSE)</td><td>La card finale con le fonti arriva a fine flusso</td></tr><tr><td>Controllo di accesso</td><td>Dentro la query vettoriale</td><td>Il filtro <code>owner_id</code> è nella ricerca stessa, non applicato dopo</td></tr><tr><td>Dimensioni vettore</td><td>1536 (<code>text-embedding-3-small</code>)</td><td>Compatibile con indice HNSW di pgvector (limite 2000 per <code>vector</code>)</td></tr><tr><td>Fonte di verità</td><td>pgvector</td><td>Qdrant è un indice secondario per imparare e confrontare</td></tr><tr><td>Fonti esterne</td><td>Nessuna</td><td>Rischio zero di dati usciti dal perimetro; la card riporta "Fonti esterne: nessuna"</td></tr><tr><td>Function calling</td><td>Solo lettura</td><td>Gli strumenti cercano ed elencano, non modificano né cancellano</td></tr><tr><td>Mappa 3D</td><td>Vicinanza semantica tra chunk</td><td>Punti colorati per documento, ma con tonalità diversa per chunk</td></tr><tr><td>Dettatura vocale</td><td>Web Speech API, spenta di default</td><td>Vedi nota sulla privacy</td></tr></tbody></table>
+<div class="callout warn"><p><span class="t">Credenziali e vettori.</span> Hai chiesto di salvare in pgvector "tutte le credenziali". Le credenziali non sono vettori: le password degli utenti stanno in una tabella normale con hash BCrypt; la chiave OpenAI e le password di servizio stanno nei <em>Docker secrets</em> e non entrano mai nel database né nel repository.</p></div>
+
+<h2 id="s3"><span class="num">3</span>Criteri di successo</h2>
+<table><thead><tr><th>Criterio</th><th>Soglia</th><th>Come si misura</th></tr></thead><tbody><tr><td>Recupero sul corpus del corso</td><td>Hit@3 ≥ 85% e MRR ≥ 0,75 con embedding OpenAI</td><td>Pannello "Valutazione del recupero" (36 domande con documento atteso)</td></tr><tr><td>Isolamento tra utenti</td><td>0 chunk di altri utenti in qualunque risposta</td><td>Test end-to-end con due utenti</td></tr><tr><td>Recall di HNSW</td><td>≥ 95% a <code>ef_search</code> = 80 contro la ricerca esatta</td><td>Benchmark admin, corpus sintetico e reale</td></tr><tr><td>Avvio</td><td><code>docker compose up</code> senza interventi manuali oltre ai secrets</td><td>Prova da fare sul tuo PC (non eseguibile nel mio ambiente)</td></tr></tbody></table>
+<p>Le soglie sono ipotesi iniziali: i numeri con embedding reali vanno rilevati da te e le soglie tarate di conseguenza.</p>
+<h2 id="s4"><span class="num">4</span>Fasi</h2>
+<table><thead><tr><th>Fase</th><th>Contenuto</th><th>Stato</th></tr></thead><tbody><tr><td>F0</td><td>Decisioni, schema, guida</td><td>completata</td></tr><tr><td>F1</td><td>Infrastruttura Docker, database e migrazioni</td><td>scritta; non avviata con Docker (nessun daemon nel mio ambiente)</td></tr><tr><td>F2</td><td>Sicurezza: sessione, CSRF, ruoli, limiti di frequenza</td><td>verificata nei test</td></tr><tr><td>F3</td><td>Ingestione: anteprima, chunking, embedding, SSE</td><td>verificata nei test e nel browser</td></tr><tr><td>F4</td><td>Ricerca, chat in streaming, card con fonti, strumenti</td><td>verificata nei test e nel browser (modalità demo)</td></tr><tr><td>F5</td><td>Mappa 3D</td><td>verificata nei test e nel browser</td></tr><tr><td>F6</td><td>Qdrant, interruttore, benchmark</td><td>benchmark pgvector verificato; Qdrant dal vivo non verificato</td></tr><tr><td>F7</td><td>Valutazione, documentazione, consegna</td><td>completata</td></tr><tr><td>F8</td><td>Assi di orientamento e mappa per significato (sperimentale)</td><td>completata; vedi parte 6</td></tr></tbody></table>
+
+<h2 id="s5"><span class="num">5</span>Punti da non dimenticare</h2>
+<ul>
+<li><strong>Dettatura vocale:</strong> in Chrome la Web Speech API invia l'audio a un servizio esterno. È in contrasto con la scelta "nessuna uscita all'esterno", quindi è un interruttore spento di default con avviso.</li>
+<li><strong>Versione di Spring AI:</strong> in una risposta precedente avevo scritto 2.0.x; la versione stabile usata nel progetto è la <strong>2.1.0</strong> (Spring Boot 4.2.0).</li>
+<li><strong>Modello di chat:</strong> il default <code>gpt-5-mini</code> è configurabile con <code>OPENAI_CHAT_MODEL</code>; non l'ho potuto provare perché dal mio ambiente OpenAI non è raggiungibile.</li>
+</ul>
+
+<h2 id="s6"><span class="num">6</span>Fonti</h2>
+<p>Nessuna fonte esterna: le informazioni vengono dal codice del progetto e dalle prove eseguite.</p>
+<div class="opinion"><h2 id="s7"><span class="num">7</span>Opinione</h2>
+<p>Il perimetro è ben chiuso e per due utenti è proporzionato: JWT, microservizi o un vector database dedicato in produzione sarebbero complessità senza beneficio. L'unica scelta che richiede attenzione è la dettatura vocale, perché contraddice il principio "tutto resta qui". I criteri di successo sono ipotesi: considerali validi solo dopo la prima misura con embedding reali.</p></div>
+<footer><nav class="series"><span class="here">Parte 0 · Piano e decisioni</span><a href="01-architettura-e-database.html">Parte 1 · Architettura e database</a><a href="02-backend-ingestione-e-chat.html">Parte 2 · Backend: ingestione, ricerca, chat</a><a href="03-frontend-tabler.html">Parte 3 · Front-end Tabler</a><a href="04-qdrant-benchmark-valutazione.html">Parte 4 · Qdrant, benchmark, valutazione</a><a href="05-docker-avvio-verifiche.html">Parte 5 · Docker, avvio, verifiche</a><a href="06-mappa-per-significato.html">Parte 6 · Mappa per significato (sperimentale)</a><a href="07-pubblicazione-github.html">Parte 7 · Pubblicazione su GitHub</a></nav><p>EMBEDDING · guida tecnica · dicembre 2026</p></footer>
+</div>
+</body>
+</html>

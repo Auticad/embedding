@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mappa per significato (sperimentale) · EMBEDDING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #e6a817;
+  --ink: #1c1c1c;
+  --muted: #5f5f5f;
+  --line: #e7e2d6;
+}
+* { box-sizing: border-box; }
+html { background: #fff; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+}
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; background: #fff; }
+
+.cover { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 20px; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.cover h1 { font-size: 38px; line-height: 1.15; margin: 10px 0 10px; color: var(--accent); font-weight: 700; text-wrap: balance; }
+.subtitle { font-size: 18px; margin: 0 0 8px; color: var(--ink); }
+.meta { font-size: 13px; color: var(--muted); margin: 0; }
+
+.series { font-size: 13px; margin: 0 0 20px; }
+.series a, .series .here { display: inline-block; margin: 0 14px 4px 0; }
+.series a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.series a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+.series .here { font-weight: 600; color: var(--ink); border-bottom: 2px solid var(--accent); }
+
+.toc { background: #fffdf0; border-left: 3px solid var(--accent); padding: 14px 20px; margin: 0 0 32px; }
+.toc-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.toc ol { margin: 0; padding-left: 22px; }
+.toc li { margin: 2px 0; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { border-bottom: 1px solid var(--accent); }
+
+h2 { font-size: 25px; line-height: 1.25; color: var(--accent); margin: 48px 0 14px; padding-top: 6px; font-weight: 700; }
+h2 .num { display: inline-block; min-width: 34px; margin-right: 6px; font-family: "IBM Plex Mono", Consolas, monospace; font-weight: 600; }
+h3 { font-size: 18px; margin: 28px 0 8px; font-weight: 600; }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+a { color: #8a6200; }
+strong { font-weight: 600; }
+
+.summary { background: #fffdf0; border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 16px 20px; margin: 0 0 28px; }
+.summary p:last-child { margin-bottom: 0; }
+.summary .label-inline { font-weight: 700; color: var(--accent); }
+
+code {
+  font-family: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  font-size: .88em;
+  background: #f0ede8;
+  color: #8b4513;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.code { margin: 0 0 18px; break-inside: avoid; }
+.code .label {
+  display: inline-block;
+  background: #f5edd8;
+  color: #5c4a14;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-left: 3px solid var(--accent);
+}
+pre {
+  margin: 0;
+  background: #fffdf0;
+  border-left: 3px solid var(--accent);
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.5;
+  tab-size: 4;
+}
+pre code { background: none; color: #000; padding: 0; font-size: inherit; border-radius: 0; text-decoration: none; }
+pre .k { color: #b8860b; font-weight: 600; }
+pre .s { color: #2e7d32; }
+pre .n { color: #b85c00; }
+pre .v { color: #6a1b9a; font-style: italic; }
+pre .c { color: #6a6a6a; font-style: italic; }
+pre .f { color: #1565c0; }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; break-inside: avoid; }
+thead th { background: var(--accent); color: #1c1c1c; text-align: left; padding: 8px 10px; font-weight: 600; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fffdf5; }
+td code { white-space: nowrap; }
+
+.callout { padding: 12px 16px; margin: 0 0 18px; border-left: 3px solid; break-inside: avoid; }
+.callout p:last-child { margin-bottom: 0; }
+.callout.warn { background: #fff8e1; border-color: #e6a817; }
+.callout.ok { background: #e8f5e9; border-color: #2e7d32; }
+.callout .t { font-weight: 700; }
+
+ol.steps { list-style: none; counter-reset: step; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 0 0 14px; }
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 28px; height: 28px; line-height: 28px; text-align: center;
+  background: var(--accent); color: #1c1c1c; font-weight: 700; border-radius: 50%;
+  font-family: "IBM Plex Mono", Consolas, monospace; font-size: 14px;
+}
+ol.steps > li > .code, ol.steps > li > p { margin-bottom: 10px; }
+
+.diagram {
+  font-family: "IBM Plex Mono", Consolas, monospace; font-size: 13px; line-height: 1.45;
+  background: #fffdf0; border: 1px solid var(--line); padding: 14px 16px; margin: 0 0 18px; white-space: pre; overflow-x: auto; color: #000;
+  break-inside: avoid;
+}
+.opinion { border-top: 3px solid var(--accent); margin-top: 48px; padding-top: 4px; }
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .page { padding: 24px 16px 56px; }
+  .cover h1 { font-size: 30px; }
+  h2 { font-size: 22px; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  body { font-size: 11pt; }
+  .page { max-width: none; padding: 0 12mm; }
+  .series, footer .series { display: none; }
+  pre { white-space: pre-wrap; word-break: break-word; overflow: visible; font-size: 9.5pt; }
+  .diagram { white-space: pre-wrap; }
+  .code, table, .callout, .summary, .toc, ol.steps > li { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  a { color: #000; text-decoration: none; }
+  pre code, pre code * { text-decoration: none; }
+  thead th, .toc, .summary, pre, .callout, .code .label, ol.steps > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+<div class="kicker">EMBEDDING · Parte 6 · Mappa per significato (sperimentale)</div>
+<h1>Mappa per significato (sperimentale)</h1>
+<p class="subtitle">Assi scelti da te con due poli in testo libero: come funziona, come leggerla, quali limiti ha.</p>
+<p class="meta">POST /api/map/semantic · proiezione su direzioni tra poli · dicembre 2026</p>
+</header>
+<nav class="series"><a href="00-piano-e-decisioni.html">Parte 0 · Piano e decisioni</a><a href="01-architettura-e-database.html">Parte 1 · Architettura e database</a><a href="02-backend-ingestione-e-chat.html">Parte 2 · Backend: ingestione, ricerca, chat</a><a href="03-frontend-tabler.html">Parte 3 · Front-end Tabler</a><a href="04-qdrant-benchmark-valutazione.html">Parte 4 · Qdrant, benchmark, valutazione</a><a href="05-docker-avvio-verifiche.html">Parte 5 · Docker, avvio, verifiche</a><span class="here">Parte 6 · Mappa per significato (sperimentale)</span><a href="07-pubblicazione-github.html">Parte 7 · Pubblicazione su GitHub</a></nav>
+<nav class="toc"><div class="toc-title">Indice</div><ol><li><a href="#s1">Come funziona</a></li><li><a href="#s2">API</a></li><li><a href="#s3">Interfaccia</a></li><li><a href="#s4">Diciotto esempi spiegati</a></li><li><a href="#s5">Limiti e prove eseguite</a></li><li><a href="#s6">Fonti</a></li><li><a href="#s7">Opinione</a></li></ol></nav>
+<div class="summary"><p><span class="label-inline">Sintesi.</span> La "Mappa per significato" è una pagina sperimentale in cui scegli tu gli assi: ogni asse è definito da due frasi (i poli) e la posizione di un chunk dice quanto è vicino a un polo rispetto all'altro. A differenza della mappa 3D principale non c'è PCA né simulazione a forze: i punti vanno dove li portano le tue frasi.</p>
+<p>Funziona ed è coperta da un test, ma <strong>la qualità semantica con embedding reali non è stata verificata</strong>: con l'embedding della demo i poli risultano ortogonali e gli assi spiegano meno dell'1% della varianza.</p></div>
+<h2 id="s1"><span class="num">1</span>Come funziona</h2>
+<p>Per ogni asse si scrivono due testi, uno negativo e uno positivo, per esempio «layout e stile CSS» e «componenti React, hook e stato». Il backend calcola i loro embedding con lo stesso modello dei documenti e li normalizza: siano <em>n</em> e <em>p</em>.</p><div class="code"><span class="label">Proiezione</span><pre><code>direzione   d = (p - n) / |p - n|
+punto medio m = (p + n) / 2
+coordinata  x(v) = dot(v - m, d)        # v = vettore del chunk, normalizzato
+
+x = 0   : a meta&#x27; tra i due poli
+x &gt; 0   : verso il polo positivo
+x &lt; 0   : verso il polo negativo</code></pre></div>
+<ul>
+<li>Servono da 1 a 3 assi; gli assi non definiti valgono 0. Ogni polo ha al massimo 200 caratteri.</li>
+<li><strong>Scala:</strong> il bordo della mappa corrisponde al 98° percentile del valore assoluto lungo quell'asse, così pochi punti estremi non schiacciano gli altri; oltre il bordo i punti restano bloccati sul bordo. Lo zero resta sempre al centro.</li>
+<li><strong>Isolamento:</strong> vengono proiettati solo i chunk dell'utente; un altro utente riceve una mappa vuota (verificato dal test).</li>
+<li><strong>Costo:</strong> da 2 a 6 testi brevi di embedding a ogni calcolo, registrati in <code>usage_log</code>.</li>
+</ul>
+<h2 id="s2"><span class="num">2</span>API</h2>
+<div class="code"><span class="label">POST /api/map/semantic</span><pre><code>{ &quot;axes&quot;: [
+    { &quot;negative&quot;: &quot;layout e stile CSS&quot;,          &quot;positive&quot;: &quot;componenti React, hook e stato&quot; },
+    { &quot;negative&quot;: &quot;teoria e concetti&quot;,           &quot;positive&quot;: &quot;esempi di codice e comandi&quot; }
+] }</code></pre></div>
+<table><thead><tr><th>Campo della risposta</th><th>Significato</th></tr></thead><tbody><tr><td><code>nodes</code></td><td>chunk con <code>x, y, z</code> in [-1, 1], colore del documento</td></tr><tr><td><code>axes[].explainedVariance</code></td><td>quota della varianza totale dei chunk che cade lungo l'asse</td></tr><tr><td><code>axes[].poleSimilarity</code></td><td>coseno tra i due poli: vicino a 1 = poli quasi uguali, asse debole</td></tr><tr><td><code>axisCosines</code></td><td>coseno tra le direzioni degli assi: vicino a ±1 = assi ridondanti</td></tr><tr><td><code>warnings</code></td><td>avvisi: assi correlati (|coseno| &gt; 0,5) o poli troppo simili (&gt; 0,85)</td></tr></tbody></table>
+<p>Errori: <code>400</code> se manca un polo, se i due poli sono uguali, se gli assi sono 0 o più di 3, o se per il modello i due poli coincidono.</p>
+<h2 id="s3"><span class="num">3</span>Interfaccia</h2>
+<ul>
+<li>Tre campi coppia (X, Y, Z) con i poli; il pulsante "Esempio sul corso" riempie tre assi di prova.</li>
+<li>La scena riusa il componente della mappa 3D con posizioni definitive, senza collegamenti. Gli assi sono tracciati e hanno le etichette dei poli; in basso a destra c'è l'indicatore di orientamento.</li>
+<li>Sotto la mappa: avvisi, e per ogni asse la varianza spiegata e la somiglianza tra i poli.</li>
+<li>Hover e clic sul punto come nella mappa principale; il clic apre il testo del chunk.</li>
+</ul><div class="callout ok"><p><span class="t">Etichette degli assi.</span> Le etichette 3D (<code>Html</code> di <code>drei</code>) sono montate in un contenitore dedicato (<code>.map-labels</code>, passato come <code>portal</code>). Così tutte le etichette compaiono e lasciare la pagina non genera più errori <code>removeChild</code>. Se aggiorni <code>drei</code>, verifica che le sei etichette degli assi siano visibili.</p></div>
+
+<h2 id="s4"><span class="num">4</span>Diciotto esempi spiegati</h2>
+<p>Nella pagina li trovi nel menu <em>Esempi sul corso</em>: scegliendone uno si compilano i campi e compare il riquadro con obiettivo, risultato atteso e avvertenze. Il testo è lo stesso di questa tabella (stessa fonte: <code>frontend/src/semanticExamples.json</code>). Le lezioni citate sono quelle della cartella <em>Spiegazioni</em>: L3 CSS, L9 React, L11 web app, L16 Spring AI, L17 RAG, L18 strumenti e guardrail, L19 LLM Wiki, L20 transformer.</p><div class="callout warn"><p><span class="t">I risultati attesi sono ipotesi.</span> Sono dedotti dai titoli delle lezioni e dal funzionamento degli embedding, non misurati con OpenAI. Servono a sapere cosa cercare, non a certificare il risultato.</p></div>
+<h3>1. Mappa generale del corso <small>(base)</small></h3><p><strong>Obiettivo.</strong> Vedere in un colpo solo le grandi aree delle 20 lezioni: stile, programmazione, lato browser contro lato server, intelligenza artificiale.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>linguaggi di markup e stile: HTML, CSS, layout e pseudo-classi &#10231; programmazione: JavaScript, React, Java e Spring Boot</td></tr><tr><td>Asse Y</td><td>codice che gira nel browser: interfaccia, componenti e pagine &#10231; codice che gira sul server: database, API, deploy e infrastruttura</td></tr><tr><td>Asse Z</td><td>sviluppo di applicazioni web tradizionali &#10231; intelligenza artificiale: LLM, RAG, embedding e transformer</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> Su X le lezioni L1-L5 (HTML e CSS) a sinistra e L6-L12 (JavaScript, React, Spring) a destra. Su Y le lezioni L9-L10 sul lato browser e L12, L14, L15 sul lato server; L11 e L14, che trattano frontend e backend insieme, vicino allo zero. Su Z le lezioni L16-L20 a destra.</p><p><strong>Attenzione.</strong> Tre assi insieme mostrano ciascuno poca varianza. X e Y non sono indipendenti (il CSS è solo frontend): una correlazione moderata è normale. Se la mappa è confusa, passa agli esempi a un asse.</p><h3>2. Frontend contro backend <small>(base)</small></h3><p><strong>Obiettivo.</strong> Il confronto più classico: ciò che si vede nel browser contro ciò che gira sul server.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>pagine e interfacce nel browser: HTML, CSS, React e routing &#10231; server, Spring Boot, database MySQL, API REST e DTO</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> L1-L10 a sinistra. L12 (entity, repository, service, controller) a destra, con L15 (server su VPS). L11 e L14 vicino allo zero perché coprono entrambi i lati.</p><p><strong>Attenzione.</strong> Con un solo asse i punti si dispongono su una retta: è la lettura più chiara per confrontare lezioni.</p><h3>3. Dal web all&#x27;intelligenza artificiale <small>(base)</small></h3><p><strong>Obiettivo.</strong> Misurare la distanza tra i due blocchi del corso: sviluppo web (L1-L15) e LLM, RAG e transformer (L16-L20).</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>sviluppo di applicazioni web tradizionali &#10231; intelligenza artificiale generativa e modelli linguistici</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> È l&#x27;esempio con più probabilità di funzionare: L1-L15 a sinistra, L16-L20 a destra, con L18-L20 più estreme. Se qui non vedi una separazione netta, il problema è nell&#x27;embedding e non nei poli.</p><p><strong>Attenzione.</strong> Usalo come prova di sanità prima degli altri esempi. L15 (deploy su VPS) parla di server, non di AI: deve restare a sinistra.</p><h3>4. Struttura contro stile <small>(base)</small></h3><p><strong>Obiettivo.</strong> Dentro il blocco HTML/CSS: la struttura del documento contro il suo aspetto.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>struttura del documento: tag HTML, head, body e tag semantici &#10231; aspetto visivo: flexbox, grid, colori, responsive e pseudo-classi</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> L2 (anatomia della pagina e tag semantici) a sinistra; L3, L4 e L5 (layout, responsive, pseudo-classi) a destra; L1 in mezzo perché introduce sia HTML sia CSS.</p><p><strong>Attenzione.</strong> Lezioni dello stesso argomento generale: la separazione sarà minore rispetto a web contro AI.</p><h3>5. Concetto contro pratica <small>(intermedio)</small></h3><p><strong>Obiettivo.</strong> Cambiare criterio: non l&#x27;argomento ma il tipo di testo, spiegazione teorica o istruzioni operative.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>definizioni, principi, motivazioni e perché si fa così &#10231; istruzioni passo passo, configurazione, codice e comandi</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> L12 e L15, che sono guide procedurali (la L12 lo dichiara nel titolo), dovrebbero andare verso destra; L19 e L20, più concettuali, verso sinistra. Dentro ogni lezione le introduzioni a sinistra e i blocchi di codice a destra.</p><p><strong>Attenzione.</strong> Gli embedding catturano soprattutto l&#x27;argomento, meno la forma: aspettati una separazione più debole che nell&#x27;esempio web contro AI.</p><h3>6. JavaScript: linguaggio contro strumenti <small>(intermedio)</small></h3><p><strong>Obiettivo.</strong> Distinguere due lezioni consecutive su JavaScript: la sintassi e l&#x27;ecosistema.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>sintassi del linguaggio: array, oggetti, funzioni e cicli (map, filter, reduce) &#10231; ecosistema e strumenti: Node.js, npm, package.json e Vite</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> L7 (metodi degli array, 9 volte .reduce nel testo) a sinistra; L8 (Node.js, npm, Vite: 27 volte Vite) a destra; L6 vicino a L7; L9 in posizione intermedia.</p><p><strong>Attenzione.</strong> Test di risoluzione fine: lezioni vicine per argomento. Valuta la differenza tra le medie dei due documenti, non il singolo punto.</p><h3>7. React: pagina contro navigazione <small>(intermedio)</small></h3><p><strong>Obiettivo.</strong> Separare due lezioni su React: i componenti di una pagina e la navigazione tra pagine.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>componenti React: JSX, props, hook e stato di una pagina &#10231; navigazione: React Router, rotte e Single Page Application</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> L9 a sinistra, L10 (23 volte React Router nel testo) a destra; L12 e L14 (che usano le rotte dentro un&#x27;applicazione completa) in posizione intermedia.</p><p><strong>Attenzione.</strong> La L9 introduce anche il concetto di SPA: alcuni suoi chunk si sposteranno verso destra.</p><h3>8. Sviluppo contro deploy <small>(intermedio)</small></h3><p><strong>Obiettivo.</strong> Dal codice dell&#x27;applicazione al server in produzione.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>scrivere il codice dell&#x27;applicazione: entity, controller, componenti e chiamate API &#10231; mettere online un server: VPS, SSH, firewall, Nginx, systemd e HTTPS</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> L15 nettamente a destra (SSH 29 volte, Nginx 33, Certbot 9); L12 e L14 a sinistra; L13 (Git) probabilmente al centro.</p><p><strong>Attenzione.</strong> Ottimo esempio per vedere una lezione quasi isolata dal resto del corpus: i suoi chunk dovrebbero formare un gruppo compatto.</p><h3>9. Una lezione trasversale: Git e GitHub <small>(intermedio)</small></h3><p><strong>Obiettivo.</strong> Isolare la lezione L13, una delle più brevi (circa 1400 parole), dedicata a un tema che torna solo di passaggio.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>versionamento del codice: Git, GitHub, commit, push e repository &#10231; sviluppo dell&#x27;applicazione: componenti, backend e database</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> I chunk di L13 a sinistra, pochi e ben separati. Qualche chunk di L15 (clonazione del repository sul server) e di L19 (git commit) può seguirli.</p><p><strong>Attenzione.</strong> Una lezione breve produce pochi punti: guarda i singoli chunk invece del colore del documento.</p><h3>10. RAG: recupero contro generazione <small>(intermedio)</small></h3><p><strong>Obiettivo.</strong> Separare le due metà di un sistema RAG: trovare i frammenti giusti e costruire la risposta.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>chunking, embedding, indice vettoriale e ricerca per similarità &#10231; system prompt, memoria della conversazione e risposta del chatbot</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> L17 (EmbeddingModel 24 volte, VectorStore 48, pgvector 51) a sinistra; L18 (system prompt, ChatMemory 50 volte, advisor 136) a destra; L16 in posizione intermedia.</p><p><strong>Attenzione.</strong> Le due lezioni sono consecutive e descrivono lo stesso sistema: una parziale sovrapposizione è normale. Poli lunghi e specifici funzionano meglio di poli di una parola.</p><h3>11. Risposte contro azioni (agenti) <small>(intermedio)</small></h3><p><strong>Obiettivo.</strong> Dal chatbot che risponde con i documenti all&#x27;agente che compie azioni con strumenti.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>il chatbot risponde usando solo i documenti: recupero e generazione &#10231; il chatbot compie azioni: tool calling, ToolContext, MCP, email e automazioni n8n</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> La sezione 6 di L18 (strumenti, ToolContext 36 volte, MCP 67) a destra; L17 a sinistra; L19 in posizione intermedia.</p><p><strong>Attenzione.</strong> Riguarda una sezione della L18, non l&#x27;intera lezione: i chunk della L18 si distribuiranno su tutto l&#x27;asse.</p><h3>12. Modelli in cloud contro modelli locali <small>(intermedio)</small></h3><p><strong>Obiettivo.</strong> Un tema trattato in una sola sezione: dove gira il modello.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>modelli in cloud con chiave API e provider esterni &#10231; modelli locali con Ollama e Docker Model Runner</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> I chunk della sezione 3 di L18 (Ollama 24 volte nella lezione) a destra; la L16 (ottenere le chiavi API) a sinistra.</p><p><strong>Attenzione.</strong> Come per l&#x27;esempio precedente, la separazione riguarda poche decine di chunk.</p><h3>13. Dentro il transformer contro usarlo <small>(intermedio)</small></h3><p><strong>Obiettivo.</strong> Distinguere la comprensione del modello dalla sua integrazione in un&#x27;applicazione.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>come funziona un transformer: token, self-attention, multi-head, feed-forward e pesi &#10231; come usare un LLM in un&#x27;applicazione: Spring AI, ChatClient, advisor e chatbot</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> L20 a sinistra; L16 e L18 a destra. La sezione 2 di L18 (ripasso di token ed embedding) dovrebbe avvicinarsi al lato sinistro, perché riprende concetti che la L20 approfondisce.</p><p><strong>Attenzione.</strong> Buon candidato per mostrare che anche lezioni sullo stesso tema generale (AI) si separano se i poli sono scelti bene.</p><h3>14. Due memorie per un LLM: RAG contro Wiki <small>(avanzato)</small></h3><p><strong>Obiettivo.</strong> Confrontare le due strategie di memoria del corso: recuperare frammenti da un database vettoriale oppure mantenere una wiki di pagine curate.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>frammenti recuperati da un database vettoriale per similarità &#10231; pagine di conoscenza organizzate, collegate e riscritte nel tempo (wiki)</td></tr><tr><td>Asse Y</td><td>conoscenza indicizzata una volta e interrogata quando serve &#10231; conoscenza compilata e aggiornata di continuo dall&#x27;LLM</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> L17 a sinistra e L19 (Obsidian 81 volte, idea file 15, ingest 47) a destra sul primo asse. L18 (2.5) e L19 (2.2) contengono entrambe «Le quattro strade per dare memoria a un LLM»: quei chunk dovrebbero stare vicini tra loro e vicino allo zero. Il secondo asse è volutamente vicino al primo: serve a vedere se aggiunge informazione o se compare l&#x27;avviso di correlazione.</p><p><strong>Attenzione.</strong> Se l&#x27;avviso compare, tieni un solo asse: è il comportamento corretto, non un errore.</p><h3>15. Sicurezza, un tema trasversale <small>(avanzato)</small></h3><p><strong>Obiettivo.</strong> Cercare un concetto che attraversa lezioni diverse: la sicurezza.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>funzionamento normale del sistema e funzionalità &#10231; sicurezza: permessi OAuth2, Spring Security, guardrail, prompt injection e hardening</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> Le sezioni 7 e 8 di L18 (OAuth2, SafeGuardAdvisor) e la sezione sulla sicurezza di L19 a destra. Se la mappa funziona, vanno a destra anche L15 (hardening SSH e firewall) e le parti di L14 sull&#x27;autenticazione: è il risultato corretto, perché il significato di «sicurezza» è trasversale.</p><p><strong>Attenzione.</strong> Per un tema che occupa solo parte di più lezioni la varianza spiegata è bassa: guarda i singoli chunk, non la nuvola.</p><h3>16. Stessa parola, due contesti: autenticazione <small>(avanzato)</small></h3><p><strong>Obiettivo.</strong> Verificare se gli embedding distinguono il contesto: «autenticazione» compare nella L14 (web app) e nella L18 (chatbot).</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>autenticazione di un utente in una web app: login e JWT tra React e Spring Boot &#10231; permessi di un chatbot: OAuth2, ToolContext e memoria legata all&#x27;utente</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> I chunk di L14 (JWT 73 volte) a sinistra; quelli di L18 (OAuth2, ToolContext) a destra, anche se entrambi usano il vocabolario dell&#x27;autenticazione. La L18 cita JWT 24 volte: alcuni suoi chunk resteranno al centro.</p><p><strong>Attenzione.</strong> Test più severo dei precedenti: se i poli condividono molte parole la separazione dipende dal contesto, non dal vocabolario.</p><h3>17. Assi ridondanti (esempio da non imitare) <small>(didattico)</small></h3><p><strong>Obiettivo.</strong> Provocare l&#x27;avviso di assi correlati: due coppie di poli che dicono la stessa cosa con parole diverse.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>frontend, interfaccia utente e browser &#10231; backend, server e database</td></tr><tr><td>Asse Y</td><td>parte visibile all&#x27;utente, schermate e componenti grafici &#10231; parte nascosta, servizi, API e persistenza</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> Con un embedding reale i due assi dovrebbero risultare fortemente correlati: i punti si dispongono lungo la diagonale tra X e Y e compare l&#x27;avviso (soglia |coseno| &gt; 0,5). Il valore dell&#x27;esempio sta nel riconoscere il problema.</p><p><strong>Attenzione.</strong> Con l&#x27;embedding della demo (lessicale) il coseno tra gli assi è basso (0,08 nella prova) e l&#x27;avviso non compare: va provato con OpenAI. Due assi correlati non danno informazione in più; il secondo va sostituito con un criterio indipendente, per esempio concetto contro pratica.</p><h3>18. Poli quasi sinonimi (esempio da non imitare) <small>(didattico)</small></h3><p><strong>Obiettivo.</strong> Provocare l&#x27;avviso di poli troppo simili: se i due estremi si somigliano, l&#x27;asse non separa nulla.</p><table><thead><tr><th>Asse</th><th>Poli (negativo &#10231; positivo)</th></tr></thead><tbody><tr><td>Asse X</td><td>libreria React per creare interfacce &#10231; framework React per costruire interfacce utente</td></tr></tbody></table>
+<p><strong>Cosa aspettarsi.</strong> Somiglianza tra i poli molto alta (oltre 0,85 con embedding reali), avviso visibile e punti addensati vicino allo zero. La differenza tra i poli è piccola, quindi la direzione è instabile e dominata dal rumore.</p><p><strong>Attenzione.</strong> Con l&#x27;embedding della demo (lessicale) la somiglianza può risultare bassa anche per frasi simili: l&#x27;esempio è pensato per OpenAI.</p>
+<h2 id="s5"><span class="num">5</span>Limiti e prove eseguite</h2>
+<ul>
+<li><strong>Dipende dalle frasi.</strong> Due formulazioni diverse dello stesso concetto possono dare mappe diverse. Prova più varianti e confrontale.</li>
+<li><strong>Una direzione cattura poco.</strong> In 1536 dimensioni un singolo asse spiega di solito una piccola quota della varianza; molti chunk si addensano attorno allo zero. «Poco» non significa «sbagliato», ma se vale quasi 0% l'asse non separa nulla.</li>
+<li><strong>Gli assi non sono ortogonali.</strong> Se due coppie di poli sono concettualmente vicine, gli assi mostrano la stessa informazione: l'avviso lo segnala, non lo corregge.</li>
+<li><strong>Non è una misura di qualità.</strong> Una mappa che «sembra giusta» non dimostra che l'embedding sia buono; per questo esiste la valutazione del recupero (parte 4).</li>
+</ul><table><thead><tr><th>Prova</th><th>Risultato</th></tr></thead><tbody><tr><td>Test automatico: due assi identici, documento React contro CSS</td><td>il documento React sta sul lato del polo "React"; avviso di correlazione presente; mappa vuota per l'altro utente</td></tr><tr><td>Browser, embedding della demo</td><td>3 assi con etichette e indicatore di orientamento; varianza 0,1–0,4%; poli ortogonali (0,00)</td></tr><tr><td>Browser, embedding OpenAI</td><td><strong>non provato</strong></td></tr></tbody></table>
+
+
+<h2 id="s6"><span class="num">6</span>Fonti</h2>
+<p>Nessuna fonte esterna: le informazioni vengono dal codice del progetto e dalle prove eseguite.</p>
+<div class="opinion"><h2 id="s7"><span class="num">7</span>Opinione</h2>
+<p>L'idea è valida e didatticamente utile: rende visibile che gli embedding codificano direzioni di significato. Ma è un esperimento e va trattato come tale: la sua utilità dipende dalla qualità del modello di embedding e dalla scelta delle frasi, e il primo è ancora da misurare. Prima di tirarne conclusioni, esegui la valutazione del recupero con OpenAI; se Hit@3 è basso, gli assi semantici costruiti sugli stessi vettori erediteranno la stessa debolezza.</p></div>
+<footer><nav class="series"><a href="00-piano-e-decisioni.html">Parte 0 · Piano e decisioni</a><a href="01-architettura-e-database.html">Parte 1 · Architettura e database</a><a href="02-backend-ingestione-e-chat.html">Parte 2 · Backend: ingestione, ricerca, chat</a><a href="03-frontend-tabler.html">Parte 3 · Front-end Tabler</a><a href="04-qdrant-benchmark-valutazione.html">Parte 4 · Qdrant, benchmark, valutazione</a><a href="05-docker-avvio-verifiche.html">Parte 5 · Docker, avvio, verifiche</a><span class="here">Parte 6 · Mappa per significato (sperimentale)</span><a href="07-pubblicazione-github.html">Parte 7 · Pubblicazione su GitHub</a></nav><p>EMBEDDING · guida tecnica · dicembre 2026</p></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+app:
+  bootstrap:
+    admin-password: admin-test-pw
+    user-password: user-test-pw
+  pgvector:
+    iterative-scan: false
+  storage:
+    path: ${java.io.tmpdir}/embedding-test-uploads
+  retrieval:
+    min-score: 0.05

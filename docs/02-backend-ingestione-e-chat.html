@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backend: ingestione, ricerca, chat · EMBEDDING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #e6a817;
+  --ink: #1c1c1c;
+  --muted: #5f5f5f;
+  --line: #e7e2d6;
+}
+* { box-sizing: border-box; }
+html { background: #fff; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+}
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; background: #fff; }
+
+.cover { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 20px; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.cover h1 { font-size: 38px; line-height: 1.15; margin: 10px 0 10px; color: var(--accent); font-weight: 700; text-wrap: balance; }
+.subtitle { font-size: 18px; margin: 0 0 8px; color: var(--ink); }
+.meta { font-size: 13px; color: var(--muted); margin: 0; }
+
+.series { font-size: 13px; margin: 0 0 20px; }
+.series a, .series .here { display: inline-block; margin: 0 14px 4px 0; }
+.series a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.series a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+.series .here { font-weight: 600; color: var(--ink); border-bottom: 2px solid var(--accent); }
+
+.toc { background: #fffdf0; border-left: 3px solid var(--accent); padding: 14px 20px; margin: 0 0 32px; }
+.toc-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.toc ol { margin: 0; padding-left: 22px; }
+.toc li { margin: 2px 0; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { border-bottom: 1px solid var(--accent); }
+
+h2 { font-size: 25px; line-height: 1.25; color: var(--accent); margin: 48px 0 14px; padding-top: 6px; font-weight: 700; }
+h2 .num { display: inline-block; min-width: 34px; margin-right: 6px; font-family: "IBM Plex Mono", Consolas, monospace; font-weight: 600; }
+h3 { font-size: 18px; margin: 28px 0 8px; font-weight: 600; }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+a { color: #8a6200; }
+strong { font-weight: 600; }
+
+.summary { background: #fffdf0; border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 16px 20px; margin: 0 0 28px; }
+.summary p:last-child { margin-bottom: 0; }
+.summary .label-inline { font-weight: 700; color: var(--accent); }
+
+code {
+  font-family: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  font-size: .88em;
+  background: #f0ede8;
+  color: #8b4513;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.code { margin: 0 0 18px; break-inside: avoid; }
+.code .label {
+  display: inline-block;
+  background: #f5edd8;
+  color: #5c4a14;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-left: 3px solid var(--accent);
+}
+pre {
+  margin: 0;
+  background: #fffdf0;
+  border-left: 3px solid var(--accent);
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.5;
+  tab-size: 4;
+}
+pre code { background: none; color: #000; padding: 0; font-size: inherit; border-radius: 0; text-decoration: none; }
+pre .k { color: #b8860b; font-weight: 600; }
+pre .s { color: #2e7d32; }
+pre .n { color: #b85c00; }
+pre .v { color: #6a1b9a; font-style: italic; }
+pre .c { color: #6a6a6a; font-style: italic; }
+pre .f { color: #1565c0; }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; break-inside: avoid; }
+thead th { background: var(--accent); color: #1c1c1c; text-align: left; padding: 8px 10px; font-weight: 600; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fffdf5; }
+td code { white-space: nowrap; }
+
+.callout { padding: 12px 16px; margin: 0 0 18px; border-left: 3px solid; break-inside: avoid; }
+.callout p:last-child { margin-bottom: 0; }
+.callout.warn { background: #fff8e1; border-color: #e6a817; }
+.callout.ok { background: #e8f5e9; border-color: #2e7d32; }
+.callout .t { font-weight: 700; }
+
+ol.steps { list-style: none; counter-reset: step; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 0 0 14px; }
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 28px; height: 28px; line-height: 28px; text-align: center;
+  background: var(--accent); color: #1c1c1c; font-weight: 700; border-radius: 50%;
+  font-family: "IBM Plex Mono", Consolas, monospace; font-size: 14px;
+}
+ol.steps > li > .code, ol.steps > li > p { margin-bottom: 10px; }
+
+.diagram {
+  font-family: "IBM Plex Mono", Consolas, monospace; font-size: 13px; line-height: 1.45;
+  background: #fffdf0; border: 1px solid var(--line); padding: 14px 16px; margin: 0 0 18px; white-space: pre; overflow-x: auto; color: #000;
+  break-inside: avoid;
+}
+.opinion { border-top: 3px solid var(--accent); margin-top: 48px; padding-top: 4px; }
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .page { padding: 24px 16px 56px; }
+  .cover h1 { font-size: 30px; }
+  h2 { font-size: 22px; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  body { font-size: 11pt; }
+  .page { max-width: none; padding: 0 12mm; }
+  .series, footer .series { display: none; }
+  pre { white-space: pre-wrap; word-break: break-word; overflow: visible; font-size: 9.5pt; }
+  .diagram { white-space: pre-wrap; }
+  .code, table, .callout, .summary, .toc, ol.steps > li { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  a { color: #000; text-decoration: none; }
+  pre code, pre code * { text-decoration: none; }
+  thead th, .toc, .summary, pre, .callout, .code .label, ol.steps > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+<div class="kicker">EMBEDDING · Parte 2 · Backend: ingestione, ricerca, chat</div>
+<h1>Backend: ingestione, ricerca, chat</h1>
+<p class="subtitle">Dal file caricato alla risposta con le fonti.</p>
+<p class="meta">Spring Boot 4.2.0 · Spring AI 2.1.0 · text-embedding-3-small · SSE · dicembre 2026</p>
+</header>
+<nav class="series"><a href="00-piano-e-decisioni.html">Parte 0 · Piano e decisioni</a><a href="01-architettura-e-database.html">Parte 1 · Architettura e database</a><span class="here">Parte 2 · Backend: ingestione, ricerca, chat</span><a href="03-frontend-tabler.html">Parte 3 · Front-end Tabler</a><a href="04-qdrant-benchmark-valutazione.html">Parte 4 · Qdrant, benchmark, valutazione</a><a href="05-docker-avvio-verifiche.html">Parte 5 · Docker, avvio, verifiche</a><a href="06-mappa-per-significato.html">Parte 6 · Mappa per significato (sperimentale)</a><a href="07-pubblicazione-github.html">Parte 7 · Pubblicazione su GitHub</a></nav>
+<nav class="toc"><div class="toc-title">Indice</div><ol><li><a href="#s1">Ingestione in due tempi</a></li><li><a href="#s2">Lettura dei formati</a></li><li><a href="#s3">Ricerca e strumenti</a></li><li><a href="#s4">Chat in streaming e card</a></li><li><a href="#s5">Fonti</a></li><li><a href="#s6">Opinione</a></li></ol></nav>
+<div class="summary"><p><span class="label-inline">Sintesi.</span> Il backend ha tre flussi: <strong>ingestione</strong> (anteprima, conferma, chunking, embedding, salvataggio, con eventi in tempo reale), <strong>ricerca</strong> (embedding della domanda, filtro per proprietario, soglia di similarità) e <strong>chat</strong> (risposta in streaming, titolo, card con fonti, strumenti di sola lettura).</p>
+<p>Una modalità <code>fake</code> sostituisce embedding e chat con versioni locali: serve ai test e a una demo senza chiave OpenAI, e non misura la qualità reale.</p></div>
+<h2 id="s1"><span class="num">1</span>Ingestione in due tempi</h2>
+<ol class="steps">
+<li><p><strong>Anteprima (<code>POST /api/documents/stage</code>).</strong> Il file viene letto, si calcola lo SHA-256 e si restituisce un'anteprima: indice delle sezioni, primi chunk, stima di chunk, token e costo. Non esistono ancora chunk né vettori.</p></li>
+<li><p><strong>Conferma (<code>POST /api/documents/{id}/confirm</code>).</strong> Parte l'unica esecuzione di embedding per quel caricamento.</p></li>
+<li><p><strong>Pipeline.</strong> <code>PARSING</code> → <code>CHUNKING</code> → <code>EMBEDDING</code> (a lotti di 32) → <code>STORING</code>. Ogni passo emette un evento SSE <code>{type, ts, data}</code> su <code>GET /api/documents/{id}/events</code>; se ti colleghi in ritardo, gli eventi passati vengono riproposti.</p></li>
+</ol><table><thead><tr><th>Caso</th><th>Comportamento</th></tr></thead><tbody><tr><td>Stesso contenuto già indicizzato</td><td><code>409</code></td></tr><tr><td>Stesso contenuto, anteprima abbandonata (<code>STAGED</code> o <code>FAILED</code>)</td><td>l'anteprima precedente è scartata e se ne crea una nuova</td></tr><tr><td>Anteprima non confermata dopo 24 ore</td><td>eliminata automaticamente</td></tr><tr><td>Limite di dimensione</td><td>25 MB per file (30 MB per richiesta), 10 caricamenti al minuto</td></tr></tbody></table>
+<div class="code"><span class="label">Chunker – regole</span><pre><code>- target: 500 token (cl100k_base), sovrapposizione: 80 token
+- un chunk non attraversa due sezioni ne&#x27; due pagine PDF
+- unita&#x27; di base: paragrafi, poi frasi, in extremis blocchi di caratteri
+- sovrapposizione: ultime unita&#x27; intere fino a 80 token; se un paragrafo e&#x27; piu&#x27; lungo
+  dell&#x27;overlap, si porta la coda (ultime frasi) del paragrafo precedente
+- una coda sotto 80 token si fonde col chunk precedente</code></pre></div>
+<div class="callout ok"><p><span class="t">Difetto trovato e corretto.</span> Nella prima versione l'overlap non veniva applicato quando i paragrafi superavano gli 80 token, cioè quasi sempre nei DOCX del corso. Un test unitario (<code>ChunkerTest</code>) ora verifica che l'inizio di ogni chunk sia la coda del precedente. I documenti già indicizzati prima della correzione vanno ricaricati per averne il beneficio.</p></div>
+
+<h2 id="s2"><span class="num">2</span>Lettura dei formati</h2>
+<table><thead><tr><th>Formato</th><th>Libreria</th><th>Sezioni</th></tr></thead><tbody><tr><td>PDF</td><td>Apache PDFBox</td><td>una sezione per pagina, con numero di pagina nella fonte</td></tr><tr><td>DOCX</td><td>Apache POI</td><td>intestazioni con stile Heading; senza stili la sezione è unica</td></tr><tr><td>HTML</td><td>jsoup</td><td>intestazioni <code>h1</code>–<code>h3</code></td></tr></tbody></table>
+<div class="callout warn"><p><span class="t">Limite noto.</span> Alcune lezioni usano grassetti o numerazioni al posto degli stili di intestazione: in quei file il parser trova poche sezioni (la L11 ne ha 2). La ricerca funziona comunque, ma le fonti mostrano titoli meno precisi. Miglioramento possibile: riconoscere righe brevi in grassetto o numerate come titoli.</p></div>
+
+<h2 id="s3"><span class="num">3</span>Ricerca e strumenti</h2>
+<ul>
+<li><code>RetrievalService</code> incorpora la domanda, chiede all'indice attivo i <code>top-k</code> (6) chunk dell'utente e li rilegge dal database.</li>
+<li>Soglia <code>min-score</code> = 0,25: sotto, la risposta è "nessuna fonte pertinente" senza chiamare il modello. È un'ipotesi da tarare con la valutazione e con gli embedding reali; con l'embedding lessicale della demo ho dovuto abbassarla a 0,03.</li>
+<li>Gli strumenti del chatbot sono di sola lettura: <code>searchDocuments</code>, <code>listDocuments</code>, <code>getDocumentOutline</code>, <code>compareDocuments</code>. L'identità dell'utente non è un parametro scelto dal modello: arriva dal contesto della richiesta (<code>ToolContext</code>), e ogni chiamata è registrata in <code>tool_call_log</code>.</li>
+</ul>
+<h2 id="s4"><span class="num">4</span>Chat in streaming e card</h2>
+<table><thead><tr><th>Evento SSE</th><th>Contenuto</th></tr></thead><tbody><tr><td><code>session</code></td><td>id della conversazione</td></tr><tr><td><code>title</code></td><td>titolo della risposta (prima riga "TITOLO:" del modello)</td></tr><tr><td><code>token</code></td><td>frammenti di testo</td></tr><tr><td><code>card</code></td><td>titolo, testo, <code>internalSources</code>, <code>externalSources</code> (sempre vuoto)</td></tr><tr><td><code>error</code>, <code>done</code></td><td>errore o fine flusso</td></tr></tbody></table>
+<p>Il prompt di sistema chiede sempre <strong>Markdown valido</strong> (paragrafi brevi, elenchi, grassetto, codice con linguaggio, tabelle, niente HTML, citazioni <code>[n]</code> nel testo e mai dentro i blocchi di codice); il front-end lo rende con <code>react-markdown</code> e trasforma le citazioni in pulsanti. Le fonti interne sono solo i chunk effettivamente recuperati e citati con <code>[n]</code> nel testo; non sono generate dal modello. Se non ci sono fonti pertinenti la card ha <code>grounded=false</code>.</p><div class="callout warn"><p><span class="t">Limiti di frequenza.</span> Login: 5 tentativi in 10 minuti; chat: 20 al minuto; caricamenti: 10 al minuto. Le richieste modificanti richiedono il token CSRF (<code>X-XSRF-TOKEN</code>, copiato dal cookie <code>XSRF-TOKEN</code>).</p></div>
+
+
+<h2 id="s5"><span class="num">5</span>Fonti</h2>
+<ul><li><a href="https://docs.spring.io/spring-ai/reference/">Spring AI – documentazione</a></li><li><a href="https://platform.openai.com/docs/guides/embeddings">OpenAI – modelli di embedding</a></li></ul>
+<div class="opinion"><h2 id="s6"><span class="num">6</span>Opinione</h2>
+<p>Anteprima e conferma separate sono la scelta giusta: evitano di spendere embedding su file sbagliati e rendono visibile il costo prima di pagare. Il limite più importante è la qualità del chunking sui DOCX senza stili: prima di tarare soglie e <code>top-k</code>, conviene migliorare il parser. Tutti i numeri di qualità ottenuti finora vengono dall'embedding lessicale della demo; i valori con OpenAI sono da misurare.</p></div>
+<footer><nav class="series"><a href="00-piano-e-decisioni.html">Parte 0 · Piano e decisioni</a><a href="01-architettura-e-database.html">Parte 1 · Architettura e database</a><span class="here">Parte 2 · Backend: ingestione, ricerca, chat</span><a href="03-frontend-tabler.html">Parte 3 · Front-end Tabler</a><a href="04-qdrant-benchmark-valutazione.html">Parte 4 · Qdrant, benchmark, valutazione</a><a href="05-docker-avvio-verifiche.html">Parte 5 · Docker, avvio, verifiche</a><a href="06-mappa-per-significato.html">Parte 6 · Mappa per significato (sperimentale)</a><a href="07-pubblicazione-github.html">Parte 7 · Pubblicazione su GitHub</a></nav><p>EMBEDDING · guida tecnica · dicembre 2026</p></footer>
+</div>
+</body>
+</html>

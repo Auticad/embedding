@@ -1,0 +1,13 @@
+# Profilo "fake": nessuna chiamata a OpenAI. Utile per provare l'app senza chiave e per i test.
+spring:
+  ai:
+    model:
+      embedding: none
+      chat: none
+app:
+  ai:
+    mode: fake
+    embedding-model: fake-hash-1536
+  retrieval:
+    # l'embedding finto e' lessicale: le similarita' sono molto piu' basse di quelle di OpenAI
+    min-score: 0.03
