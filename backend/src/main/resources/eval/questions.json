@@ -230,5 +230,226 @@
     "docs": [
       "L19."
     ]
+  },
+  {
+    "q": "Quante uova servono per 300 grammi di farina nella pasta fresca?",
+    "docs": [
+      "E01-"
+    ]
+  },
+  {
+    "q": "Per quanto tempo si cuoce la pasta fatta in casa?",
+    "docs": [
+      "E01-"
+    ]
+  },
+  {
+    "q": "Perché l'impasto deve riposare prima di essere steso?",
+    "docs": [
+      "E01-",
+      "E08-"
+    ]
+  },
+  {
+    "q": "Quanto dura il ciclo completo delle fasi lunari?",
+    "docs": [
+      "E02-"
+    ]
+  },
+  {
+    "q": "Perché in estate fa più caldo?",
+    "docs": [
+      "E02-"
+    ]
+  },
+  {
+    "q": "Perché non c'è un'eclissi a ogni Luna nuova?",
+    "docs": [
+      "E02-"
+    ]
+  },
+  {
+    "q": "Chi fu il primo imperatore romano e in che anno ricevette il titolo di Augusto?",
+    "docs": [
+      "E03-"
+    ]
+  },
+  {
+    "q": "Quando finì l'Impero romano d'Occidente?",
+    "docs": [
+      "E03-"
+    ]
+  },
+  {
+    "q": "Quale potenza dominava il Mediterraneo occidentale dopo la sconfitta di Cartagine?",
+    "docs": [
+      "E03-",
+      "E09-"
+    ]
+  },
+  {
+    "q": "Quando si trapiantano i pomodori in pieno campo?",
+    "docs": [
+      "E04-"
+    ]
+  },
+  {
+    "q": "Che cosa significa ruotare le colture nell'orto?",
+    "docs": [
+      "E04-"
+    ]
+  },
+  {
+    "q": "Come si arricchisce il terreno dell'orto prima della semina?",
+    "docs": [
+      "E04-",
+      "E10-"
+    ]
+  },
+  {
+    "q": "Come si costruisce un accordo maggiore?",
+    "docs": [
+      "E05-"
+    ]
+  },
+  {
+    "q": "Qual è lo schema di toni e semitoni della scala maggiore?",
+    "docs": [
+      "E05-"
+    ]
+  },
+  {
+    "q": "Cosa indica la frazione 4/4 all'inizio di un brano?",
+    "docs": [
+      "E05-",
+      "E11-"
+    ]
+  },
+  {
+    "q": "Che effetto ha un diaframma molto aperto come f/1,8?",
+    "docs": [
+      "E06-",
+      "E12-"
+    ]
+  },
+  {
+    "q": "A cosa serve la sensibilità ISO e quale prezzo si paga con valori alti?",
+    "docs": [
+      "E06-"
+    ]
+  },
+  {
+    "q": "Come si congela il movimento di un soggetto veloce?",
+    "docs": [
+      "E06-"
+    ]
+  },
+  {
+    "q": "Quanto tempo impiega la luce del Sole ad arrivare sulla Terra?",
+    "docs": [
+      "E07-"
+    ]
+  },
+  {
+    "q": "Perché Plutone non è più considerato un pianeta?",
+    "docs": [
+      "E07-"
+    ]
+  },
+  {
+    "q": "Dove si trova la fascia degli asteroidi?",
+    "docs": [
+      "E07-"
+    ]
+  },
+  {
+    "q": "Quanta acqua serve per 500 grammi di farina per fare il pane?",
+    "docs": [
+      "E08-"
+    ]
+  },
+  {
+    "q": "A che temperatura va cotto il pane in forno?",
+    "docs": [
+      "E08-"
+    ]
+  },
+  {
+    "q": "Come si capisce che l'impasto ha finito di lievitare?",
+    "docs": [
+      "E08-"
+    ]
+  },
+  {
+    "q": "Chi sconfisse Annibale a Zama?",
+    "docs": [
+      "E09-"
+    ]
+  },
+  {
+    "q": "Con quali animali Annibale attraversò le Alpi?",
+    "docs": [
+      "E09-"
+    ]
+  },
+  {
+    "q": "Quando fu distrutta Cartagine?",
+    "docs": [
+      "E09-"
+    ]
+  },
+  {
+    "q": "Quali scarti non vanno messi nel cumulo di compost?",
+    "docs": [
+      "E10-"
+    ]
+  },
+  {
+    "q": "Quanto tempo serve perché il compost sia maturo?",
+    "docs": [
+      "E10-"
+    ]
+  },
+  {
+    "q": "Che differenza c'è tra materiali verdi e marroni nel compost?",
+    "docs": [
+      "E10-"
+    ]
+  },
+  {
+    "q": "Quanto dura una minima in un tempo di 4/4?",
+    "docs": [
+      "E11-"
+    ]
+  },
+  {
+    "q": "Che cos'è la sincope?",
+    "docs": [
+      "E11-"
+    ]
+  },
+  {
+    "q": "Come si misura la velocità di esecuzione di un brano?",
+    "docs": [
+      "E11-"
+    ]
+  },
+  {
+    "q": "Dove va collocato il soggetto secondo la regola dei terzi?",
+    "docs": [
+      "E12-"
+    ]
+  },
+  {
+    "q": "Che cos'è lo spazio negativo in fotografia?",
+    "docs": [
+      "E12-"
+    ]
+  },
+  {
+    "q": "Come cambia l'effetto di una foto scattata dal basso?",
+    "docs": [
+      "E12-"
+    ]
   }
 ]

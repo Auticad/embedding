@@ -312,10 +312,10 @@ class EndToEndTest {
         HttpResponse<String> r = admin.postJson("/api/admin/eval?k=6", "");
         assertThat(r.statusCode()).isEqualTo(200);
         JsonNode rep = JSON.readTree(r.body());
-        assertThat(rep.path("total").asInt()).isEqualTo(36);
+        assertThat(rep.path("total").asInt()).isEqualTo(72);
         // il corpus del test contiene solo due documenti: molte domande vengono saltate, non contate come errori
         assertThat(rep.path("evaluated").asInt()).isGreaterThan(0);
-        assertThat(rep.path("evaluated").asInt() + rep.path("skipped").asInt()).isEqualTo(36);
+        assertThat(rep.path("evaluated").asInt() + rep.path("skipped").asInt()).isEqualTo(rep.path("total").asInt());
         assertThat(rep.path("hitAtK").asDouble()).isGreaterThanOrEqualTo(0.5);
         assertThat(user.postJson("/api/admin/eval", "").statusCode()).isEqualTo(403);
     }
