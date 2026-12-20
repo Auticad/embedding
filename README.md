@@ -159,7 +159,8 @@ Embedding e risposte diventano locali e lessicali: interfaccia, pipeline e mappe
 |---|---|---|
 | `APP_AI_MODE` | `openai` | `openai` oppure `fake` (demo) |
 | `SPRING_PROFILES_ACTIVE` | vuoto | con `fake` attiva il profilo demo |
-| `OPENAI_CHAT_MODEL` | `gpt-5-mini` | modello usato per la chat |
+| `OPENAI_CHAT_MODEL` | `gpt-6.1-terra` | modello usato per la chat |
+| `OPENAI_REASONING_EFFORT` | `none` | livello di ragionamento inviato al modello; con `gpt-6.1-terra` serve `none` perché la chat usa gli strumenti su `/chat/completions` |
 | `FRONTEND_PORT` | `3000` | porta dell'applicazione |
 | `PGADMIN_PORT` | `5050` | porta di pgAdmin |
 | `QDRANT_PORT` | `6333` | porta di Qdrant |
@@ -208,9 +209,9 @@ Le guide, in italiano, sono su **[auticad.github.io/embedding](https://auticad.g
 
 ## Stato delle verifiche
 
-**Verificato:** compilazione, test automatici, ingestione, chat in modalità demo, mappa 3D, mappa per significato (nel funzionamento), benchmark e valutazione su pgvector con embedding della demo; avvio con Docker Compose su Windows con Docker Desktop.
+**Verificato:** compilazione, test automatici, ingestione, chat in modalità demo, mappa 3D, mappa per significato (nel funzionamento), benchmark e valutazione su pgvector con embedding della demo; avvio con Docker Compose su Windows con Docker Desktop; embedding (`text-embedding-3-small`) e chat (`gpt-6.1-terra`) provati con una chiave OpenAI reale; workflow CI eseguiti da GitHub con esito positivo.
 
-**Non verificato:** qualità del recupero e delle risposte con embedding e chat OpenAI, Qdrant in esecuzione sotto carico, pgvector precedente alla 0.8, dettatura vocale, i workflow GitHub Actions (non eseguibili fuori da GitHub). Le cifre di valutazione citate nelle guide sono state misurate con l'embedding lessicale della demo.
+**Non verificato:** Qdrant in esecuzione sotto carico, pgvector precedente alla 0.8, dettatura vocale. Le cifre di valutazione citate nelle guide sono state misurate con l'embedding lessicale della demo: con l'embedding OpenAI non sono riportate misure.
 
 ### Limiti noti
 

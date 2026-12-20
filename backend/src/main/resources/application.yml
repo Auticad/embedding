@@ -21,7 +21,9 @@ spring:
         model: text-embedding-3-small
         dimensions: 1536
       chat:
-        model: ${OPENAI_CHAT_MODEL:gpt-5-mini}
+        model: ${OPENAI_CHAT_MODEL:gpt-6.1-terra}
+        # gpt-6.1-terra rifiuta le chiamate agli strumenti con il ragionamento attivo su /chat/completions
+        reasoning-effort: ${OPENAI_REASONING_EFFORT:none}
 
 server:
   port: 8080

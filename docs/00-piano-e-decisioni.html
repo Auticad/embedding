@@ -181,7 +181,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 16px;
 <ul>
 <li><strong>Dettatura vocale:</strong> in Chrome la Web Speech API invia l'audio a un servizio esterno. È in contrasto con la scelta "nessuna uscita all'esterno", quindi è un interruttore spento di default con avviso.</li>
 <li><strong>Versione di Spring AI:</strong> in una risposta precedente avevo scritto 2.0.x; la versione stabile usata nel progetto è la <strong>2.1.0</strong> (Spring Boot 4.2.0).</li>
-<li><strong>Modello di chat:</strong> il default <code>gpt-5-mini</code> è configurabile con <code>OPENAI_CHAT_MODEL</code>; non l'ho potuto provare perché dal mio ambiente OpenAI non è raggiungibile.</li>
+<li><strong>Modello di chat:</strong> il default <code>gpt-6.1-terra</code> è configurabile con <code>OPENAI_CHAT_MODEL</code>. Con questo modello la chat con gli strumenti richiede <code>OPENAI_REASONING_EFFORT=none</code> (il default). Con il ragionamento attivo il modello rifiuta le chiamate agli strumenti su <code>/chat/completions</code>. Chat ed embedding sono stati provati dall'autore con la chiave OpenAI reale.</li>
 </ul>
 
 <h2 id="s6"><span class="num">6</span>Fonti</h2>

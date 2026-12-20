@@ -67,7 +67,8 @@ services:
       APP_AI_MODE: ${APP_AI_MODE:-openai}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
       PGVECTOR_ITERATIVE_SCAN: "true"
-      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-5-mini}
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-6.1-terra}
+      OPENAI_REASONING_EFFORT: ${OPENAI_REASONING_EFFORT:-none}
       JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70
     secrets:
       # Spring li legge da /run/secrets (configtree): il nome del file e' il nome della proprieta'
