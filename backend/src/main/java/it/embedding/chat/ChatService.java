@@ -96,8 +96,10 @@ public class ChatService {
         return Flux.<ServerSentEvent<Object>>defer(() -> run(ownerId, sessionId, question))
                 .subscribeOn(Schedulers.boundedElastic())
                 .onErrorResume(e -> {
+                    // il dettaglio (anche quello del provider) resta nel registro del server: all'utente va un messaggio generico
                     log.error("Errore in chat", e);
-                    return Flux.just(event("error", Map.of("message", "Errore durante la risposta: " + rootMessage(e))));
+                    return Flux.just(event("error", Map.of("message",
+                            "Errore durante la risposta: il servizio non e' al momento disponibile, riprova tra poco")));
                 });
     }
 
@@ -185,14 +187,6 @@ public class ChatService {
     private static String titleFrom(String q) {
         String t = q.replaceAll("\\s+", " ");
         return t.length() > 60 ? t.substring(0, 60) + "..." : t;
-    }
-
-    private static String rootMessage(Throwable e) {
-        Throwable t = e;
-        while (t.getCause() != null) {
-            t = t.getCause();
-        }
-        return t.getMessage() == null ? t.getClass().getSimpleName() : t.getMessage();
     }
 
     /** Separa la riga "TITOLO:" dal resto del testo mentre i token arrivano in streaming. */

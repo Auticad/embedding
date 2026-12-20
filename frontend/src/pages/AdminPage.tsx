@@ -92,6 +92,8 @@ export default function AdminPage() {
                   <dt className="col-5">Modalita' AI</dt>
                   <dd className="col-7">{info.aiMode === 'fake' ? <span className="badge bg-yellow-lt">demo (senza OpenAI)</span> : <span className="badge bg-green-lt">openai</span>}</dd>
                   <dt className="col-5">Modello embedding</dt><dd className="col-7">{info.embeddingModel}</dd>
+                  <dt className="col-5">Provider chat</dt><dd className="col-7">{info.chatProvider}</dd>
+                  <dt className="col-5">Modello chat</dt><dd className="col-7">{info.chatModel || '-'}</dd>
                   <dt className="col-5">Indice attivo</dt><dd className="col-7">{info.activeIndex}</dd>
                 </dl>
               )}
@@ -254,7 +256,8 @@ function EvalPanel() {
       <div className="card-header"><h3 className="card-title">Valutazione del recupero</h3></div>
       <div className="card-body">
         <p className="text-secondary">
-          20 domande sul corso, ciascuna con il documento atteso. Misura se la ricerca porta in alto il documento giusto
+          Domande sulle lezioni del corso e su un corpus sintetico di documenti di esempio (cartella materiale-esempio), ciascuna
+          con il documento atteso. Misura se la ricerca porta in alto il documento giusto
           (non valuta la qualita' della risposta generata). Le domande su documenti non caricati vengono saltate.
         </p>
         <button className="btn btn-primary mb-3" disabled={busy} onClick={() => void run()}>

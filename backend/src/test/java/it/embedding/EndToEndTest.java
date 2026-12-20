@@ -42,6 +42,9 @@ class EndToEndTest {
 
     @DynamicPropertySource
     static void database(DynamicPropertyRegistry r) {
+        // i test presuppongono Qdrant spento: si punta a una porta senza servizio, cosi' il risultato
+        // non dipende dallo stack Docker eventualmente acceso sul computer (Qdrant su localhost:6333)
+        r.add("app.qdrant.base-url", () -> "http://localhost:1");
         String url = System.getenv("EMBEDDING_TEST_JDBC_URL");
         if (url != null && !url.isBlank()) {
             r.add("spring.datasource.url", () -> url);

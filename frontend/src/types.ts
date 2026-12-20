@@ -140,6 +140,8 @@ export interface SystemInfo {
   embeddingModel: string
   activeIndex: string
   qdrantAvailable: boolean
+  chatProvider: string
+  chatModel: string
 }
 
 export interface Latency {
