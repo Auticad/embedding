@@ -15,6 +15,13 @@ spring:
       max-file-size: 25MB
       max-request-size: 30MB
   ai:
+    model:
+      # chi fornisce la chat: openai oppure anthropic (gli embedding sono sempre OpenAI, o locali in modalita' demo)
+      chat: ${APP_CHAT_PROVIDER:openai}
+    anthropic:
+      # la chiave arriva dal segreto secrets/anthropic_api_key (spring.ai.anthropic.api-key)
+      chat:
+        model: ${ANTHROPIC_CHAT_MODEL:claude-haiku-5-5}
     openai:
       api-key: ${OPENAI_API_KEY:}
       embedding:

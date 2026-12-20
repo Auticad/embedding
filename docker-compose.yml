@@ -67,6 +67,9 @@ services:
       APP_AI_MODE: ${APP_AI_MODE:-openai}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
       PGVECTOR_ITERATIVE_SCAN: "true"
+      # chi risponde in chat: openai oppure anthropic (gli embedding restano OpenAI)
+      APP_CHAT_PROVIDER: ${APP_CHAT_PROVIDER:-openai}
+      ANTHROPIC_CHAT_MODEL: ${ANTHROPIC_CHAT_MODEL:-claude-haiku-5-5}
       OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-6.1-terra}
       OPENAI_REASONING_EFFORT: ${OPENAI_REASONING_EFFORT:-none}
       JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70
@@ -76,6 +79,8 @@ services:
         target: spring.datasource.password
       - source: openai_api_key
         target: spring.ai.openai.api-key
+      - source: anthropic_api_key
+        target: spring.ai.anthropic.api-key
       - source: admin_password
         target: app.bootstrap.admin-password
       - source: user_password
@@ -121,6 +126,8 @@ secrets:
     file: ./secrets/db_password
   openai_api_key:
     file: ./secrets/openai_api_key
+  anthropic_api_key:
+    file: ./secrets/anthropic_api_key
   admin_password:
     file: ./secrets/admin_password
   user_password:

@@ -159,13 +159,15 @@ Embedding e risposte diventano locali e lessicali: interfaccia, pipeline e mappe
 |---|---|---|
 | `APP_AI_MODE` | `openai` | `openai` oppure `fake` (demo) |
 | `SPRING_PROFILES_ACTIVE` | vuoto | con `fake` attiva il profilo demo |
+| `APP_CHAT_PROVIDER` | `openai` | `openai` oppure `anthropic`: chi risponde in chat. Gli embedding restano OpenAI (o locali in modalità demo), perché Anthropic non offre un modello di embedding |
+| `ANTHROPIC_CHAT_MODEL` | `claude-haiku-5-5` | modello Claude usato per la chat con `APP_CHAT_PROVIDER=anthropic` |
 | `OPENAI_CHAT_MODEL` | `gpt-6.1-terra` | modello usato per la chat |
 | `OPENAI_REASONING_EFFORT` | `none` | livello di ragionamento inviato al modello; con `gpt-6.1-terra` serve `none` perché la chat usa gli strumenti su `/chat/completions` |
 | `FRONTEND_PORT` | `3000` | porta dell'applicazione |
 | `PGADMIN_PORT` | `5050` | porta di pgAdmin |
 | `QDRANT_PORT` | `6333` | porta di Qdrant |
 
-I segreti (`db_password`, `admin_password`, `user_password`, `pgadmin_password`, `openai_api_key`) stanno in `secrets/`, mai in `.env` né nel database.
+I segreti (`db_password`, `admin_password`, `user_password`, `pgadmin_password`, `openai_api_key`, `anthropic_api_key`) stanno in `secrets/`, mai in `.env` né nel database.
 
 ## Come si usa
 

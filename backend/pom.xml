@@ -78,6 +78,11 @@
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-openai</artifactId>
         </dependency>
+        <!-- Chat alternativa con Claude (Anthropic non ha un modello di embedding: gli embedding restano OpenAI o demo) -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-anthropic</artifactId>
+        </dependency>
 
         <!-- Parsing documenti -->
         <dependency>
