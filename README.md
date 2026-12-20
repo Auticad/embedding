@@ -190,7 +190,7 @@ cd backend && mvn test
 cd frontend && npm ci && npx tsc --noEmit && npm run build
 ```
 
-La suite ha **14 test**: 3 unitari sul chunking, 1 sul formato delle risposte e 10 end-to-end su HTTP reale (sicurezza, anteprima e ingestione, chat con citazioni, isolamento tra utenti, mappa 3D, valutazione del recupero, mappa per significato, Qdrant non raggiungibile, cancellazione, benchmark). La CI li esegue a ogni push.
+La suite ha **16 test**: 3 unitari sul chunking, 1 sul formato delle risposte, 2 sul parsing dei DOCX e 10 end-to-end su HTTP reale (sicurezza, anteprima e ingestione, chat con citazioni, isolamento tra utenti, mappa 3D, valutazione del recupero, mappa per significato, Qdrant non raggiungibile, cancellazione, benchmark). I test presuppongono Qdrant spento e fissano da soli un indirizzo senza servizio: il risultato non cambia se lo stack Docker è acceso sul computer. La CI li esegue a ogni push.
 
 ## Struttura del repository
 
@@ -211,9 +211,20 @@ Le guide, in italiano, sono su **[auticad.github.io/embedding](https://auticad.g
 
 ## Stato delle verifiche
 
-**Verificato:** compilazione, test automatici, ingestione, chat in modalità demo, mappa 3D, mappa per significato (nel funzionamento), benchmark e valutazione su pgvector con embedding della demo; avvio con Docker Compose su Windows con Docker Desktop; embedding (`text-embedding-3-small`) e chat (`gpt-6.1-terra`) provati con una chiave OpenAI reale; workflow CI eseguiti da GitHub con esito positivo.
+**Verificato:** compilazione, test automatici, ingestione, chat in modalità demo, mappa 3D, mappa per significato (nel funzionamento), benchmark e valutazione su pgvector con embedding della demo; avvio con Docker Compose su Windows con Docker Desktop; embedding (`text-embedding-3-small`) e chat (`gpt-6.1-terra`) provati con una chiave OpenAI reale; chat con Claude (`claude-haiku-5-5`, scelta con `APP_CHAT_PROVIDER=anthropic`), confermata anche da una prova negativa: un nome di modello inesistente produce l'errore 404 dell'API di Anthropic; valutazione del recupero con l'embedding della demo e con quello OpenAI su un corpus sintetico (tabella sotto); Qdrant in esecuzione con Docker Compose, raggiungibile e allineato a pgvector (60 chunk per indice, doppia scrittura attiva); workflow CI eseguiti da GitHub con esito positivo.
 
-**Non verificato:** Qdrant in esecuzione sotto carico, pgvector precedente alla 0.8, dettatura vocale. Le cifre di valutazione citate nelle guide sono state misurate con l'embedding lessicale della demo: con l'embedding OpenAI non sono riportate misure.
+**Non verificato:** la ricerca con Qdrant come indice attivo, il benchmark di Qdrant e Qdrant sotto carico, pgvector precedente alla 0.8, dettatura vocale. Le cifre di valutazione sul corso riservato, citate nella guida 4, sono state misurate con l'embedding lessicale della demo e non sono state ripetute con OpenAI.
+
+### Valutazione del recupero (corpus sintetico)
+
+Misura se il documento atteso compare tra i primi risultati (Hit@k) e con quale posizione media (MRR). Non valuta la qualità della risposta generata. Corpus: i 12 documenti di `materiale-esempio/`, 36 domande valutate (dirette, con parole diverse dal testo e con documenti confondibili), stesse condizioni nelle due modalità; i documenti sono stati ricaricati dopo il cambio di modalità, perché i vettori di modelli diversi non sono confrontabili. Misura del 20 dicembre 2026.
+
+| Modalità | Modello di embedding | Hit@1 | Hit@3 | Hit@6 | MRR |
+|---|---|---|---|---|---|
+| Demo (lessicale) | `fake-hash-1536` | 92% | 97% | 100% | 0,95 |
+| OpenAI | `text-embedding-3-small` | 97% | 100% | 100% | 0,99 |
+
+**Come leggerla:** è un controllo di regressione, non una prova di qualità. Con 36 domande la differenza tra le due modalità è di due risposte al primo posto, e gli intervalli di confidenza al 95% (Wilson) si sovrappongono (circa 78-97% contro 86-99,5% per Hit@1). Documenti e domande sono stati scritti insieme, quindi le domande dirette favoriscono il recupero lessicale. Dettagli nella [guida 4](docs/04-qdrant-benchmark-valutazione.html).
 
 ### Limiti noti
 
@@ -233,7 +244,7 @@ Le guide, in italiano, sono su **[auticad.github.io/embedding](https://auticad.g
 
 ## Materiale di esempio
 
-Il repository **non contiene documenti di un corso o di terzi**. Le domande di valutazione (`backend/src/main/resources/eval/questions.json`) e gli esempi della mappa per significato (`frontend/src/semanticExamples.json`) fanno riferimento a un corso di sviluppo web con Java, React e Spring Boot usato dall'autore per provare l'app: senza quei documenti la valutazione salta le domande e gli esempi servono come modello da adattare. Gli screenshot usano documenti scritti apposta.
+Il repository **non contiene documenti di un corso o di terzi**. Contiene 12 documenti DOCX di esempio scritti apposta (`materiale-esempio/`: cucina, astronomia, storia di Roma, orto, musica, fotografia) e 72 domande di valutazione in `backend/src/main/resources/eval/questions.json`: 36 riferite a un corso di sviluppo web con Java, React e Spring Boot usato dall'autore, che la valutazione salta se quei documenti non sono caricati, e 36 riferite ai documenti di esempio, riproducibili da chiunque. Gli esempi della mappa per significato (`frontend/src/semanticExamples.json`) fanno riferimento allo stesso corso e servono come modello da adattare. Gli screenshot usano documenti scritti apposta.
 
 ## Contribuire
 
