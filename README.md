@@ -13,7 +13,7 @@
 
 [Sito e guide](https://auticad.github.io/embedding/) · [Avvio rapido](#avvio-rapido) · [Architettura](#architettura) · [Stato delle verifiche](#stato-delle-verifiche)
 
-<img src="docs/img/05-mappa-3d.png" alt="Mappa 3D dei chunk, con il passaggio selezionato sotto la mappa" width="760">
+<img src="docs/img/05-mappa-3d.gif" alt="Mappa 3D dei chunk: selezione di un punto, collegamenti con i passaggi simili e testo del passaggio sotto la mappa" width="760">
 
 </div>
 
