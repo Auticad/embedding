@@ -12,22 +12,22 @@
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
-    "@tabler/core": "^1.8.2",
-    "@tabler/icons-react": "^3.57.0",
+    "@tabler/core": "^1.8.4",
+    "@tabler/icons-react": "^3.59.0",
     "d3-force-3d": "^3.0.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
-    "react-router-dom": "^7.18.7",
+    "react-router-dom": "^7.18.8",
     "remark-gfm": "^4.0.1",
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
     "typescript": "~5.9.3",
-    "vite": "^8.4.2"
+    "vite": "^8.4.4"
   }
 }
