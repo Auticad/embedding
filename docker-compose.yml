@@ -69,6 +69,9 @@ services:
       PGVECTOR_ITERATIVE_SCAN: "true"
       # chi risponde in chat: openai oppure anthropic (gli embedding restano OpenAI)
       APP_CHAT_PROVIDER: ${APP_CHAT_PROVIDER:-openai}
+      # chiavi API dalle variabili d'ambiente del computer; mai nei file del progetto
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      APP_ANTHROPIC_API_KEY: ${APP_ANTHROPIC_API_KEY:-}
       ANTHROPIC_CHAT_MODEL: ${ANTHROPIC_CHAT_MODEL:-claude-haiku-5-5}
       OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-6.1-terra}
       OPENAI_REASONING_EFFORT: ${OPENAI_REASONING_EFFORT:-none}
@@ -77,10 +80,6 @@ services:
       # Spring li legge da /run/secrets (configtree): il nome del file e' il nome della proprieta'
       - source: db_password
         target: spring.datasource.password
-      - source: openai_api_key
-        target: spring.ai.openai.api-key
-      - source: anthropic_api_key
-        target: spring.ai.anthropic.api-key
       - source: admin_password
         target: app.bootstrap.admin-password
       - source: user_password
@@ -124,10 +123,6 @@ volumes:
 secrets:
   db_password:
     file: ./secrets/db_password
-  openai_api_key:
-    file: ./secrets/openai_api_key
-  anthropic_api_key:
-    file: ./secrets/anthropic_api_key
   admin_password:
     file: ./secrets/admin_password
   user_password:

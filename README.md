@@ -120,7 +120,7 @@ Dettagli, schema del database e motivazioni delle scelte sono nelle [guide](http
 ```powershell
 git clone https://github.com/Auticad/embedding.git
 cd embedding
-$env:OPENAI_API_KEY = "sk-..."        # facoltativo: senza, usa la modalità demo (vedi sotto)
+# facoltativo: imposta la variabile d'ambiente OPENAI_API_KEY; senza, usa la modalità demo (vedi sotto)
 .\scripts\init-secrets.ps1            # crea la cartella secrets\ (esclusa da Git)
 docker compose up -d --build
 ```
@@ -130,7 +130,8 @@ docker compose up -d --build
 ```bash
 git clone https://github.com/Auticad/embedding.git
 cd embedding
-OPENAI_API_KEY=sk-... ./scripts/init-secrets.sh   # la chiave è facoltativa
+./scripts/init-secrets.sh
+# facoltativo: imposta la variabile d'ambiente OPENAI_API_KEY prima del prossimo comando
 docker compose up -d --build
 ```
 
@@ -167,7 +168,7 @@ Embedding e risposte diventano locali e lessicali: interfaccia, pipeline e mappe
 | `PGADMIN_PORT` | `5050` | porta di pgAdmin |
 | `QDRANT_PORT` | `6333` | porta di Qdrant |
 
-I segreti (`db_password`, `admin_password`, `user_password`, `pgadmin_password`, `openai_api_key`, `anthropic_api_key`) stanno in `secrets/`, mai in `.env` né nel database.
+Le password (`db_password`, `admin_password`, `user_password`, `pgadmin_password`) stanno in `secrets/`, mai in `.env` né nel database. Le chiavi API si leggono dalle variabili d'ambiente `OPENAI_API_KEY` e `APP_ANTHROPIC_API_KEY`.
 
 ## Come si usa
 

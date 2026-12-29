@@ -1,6 +1,6 @@
 # Genera i file in .\secrets (ignorati da git). Non sovrascrive file esistenti.
-# Per usare la chiave OpenAI gia' configurata:  $env:OPENAI_API_KEY = "sk-..." ; .\scripts\init-secrets.ps1
-# Facoltativa, per la chat con Claude:           $env:ANTHROPIC_API_KEY = "..." ; .\scripts\init-secrets.ps1
+# Le chiavi API non passano da qui: docker compose le legge dalle variabili d'ambiente OPENAI_API_KEY e,
+# facoltativa per la chat con Claude, APP_ANTHROPIC_API_KEY.
 $ErrorActionPreference = "Stop"
 Set-Location (Join-Path $PSScriptRoot "..")
 New-Item -ItemType Directory -Force -Path secrets | Out-Null
@@ -21,9 +21,13 @@ Set-SecretFile "db_password" (New-Secret)
 Set-SecretFile "admin_password" (New-Secret)
 Set-SecretFile "user_password" (New-Secret)
 Set-SecretFile "pgadmin_password" (New-Secret)
-Set-SecretFile "openai_api_key" ($env:OPENAI_API_KEY)
-Set-SecretFile "anthropic_api_key" ($env:ANTHROPIC_API_KEY)   # facoltativo: serve solo con APP_CHAT_PROVIDER=anthropic
+foreach ($k in "OPENAI_API_KEY", "APP_ANTHROPIC_API_KEY") {
+    # il valore salvato per l'utente vale piu' di quello del terminale, che puo' essere vecchio
+    $v = [Environment]::GetEnvironmentVariable($k, "User")
+    if ($v) { [Environment]::SetEnvironmentVariable($k, $v.Trim(), "Process") }
+}
+$v = $null
 Write-Host "Fatto. Le password di 'admin' e 'user' sono in secrets\admin_password e secrets\user_password."
-if ((Get-Item "secrets\openai_api_key").Length -eq 0) {
-    Write-Host "ATTENZIONE: secrets\openai_api_key e' vuoto. Incolla la chiave OpenAI oppure usa APP_AI_MODE=fake (vedi README)."
+if (-not $env:OPENAI_API_KEY) {
+    Write-Host "ATTENZIONE: manca la variabile d'ambiente OPENAI_API_KEY. Impostala oppure usa APP_AI_MODE=fake (vedi README)."
 }

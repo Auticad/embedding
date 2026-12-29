@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Genera i file in ./secrets (ignorati da git). Non sovrascrive file esistenti.
-# Per usare la chiave OpenAI gia' configurata:  OPENAI_API_KEY=sk-... ./scripts/init-secrets.sh
+# Le chiavi API non passano da qui: docker compose le legge dalle variabili d'ambiente OPENAI_API_KEY e,
+# facoltativa per la chat con Claude, APP_ANTHROPIC_API_KEY.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p secrets
@@ -10,8 +11,6 @@ put db_password "$(gen)"
 put admin_password "$(gen)"
 put user_password "$(gen)"
 put pgadmin_password "$(gen)"
-put openai_api_key "${OPENAI_API_KEY:-}"
-put anthropic_api_key "${ANTHROPIC_API_KEY:-}"   # facoltativo: serve solo con APP_CHAT_PROVIDER=anthropic
 chmod 600 secrets/* 2>/dev/null || true
 echo "Fatto. Le password di 'admin' e 'user' sono in secrets/admin_password e secrets/user_password."
-[ -s secrets/openai_api_key ] || echo "ATTENZIONE: secrets/openai_api_key e' vuoto. Incolla la chiave OpenAI oppure usa APP_AI_MODE=fake (vedi README)."
+[ -n "${OPENAI_API_KEY:-}" ] || echo "ATTENZIONE: manca la variabile d'ambiente OPENAI_API_KEY. Impostala oppure usa APP_AI_MODE=fake (vedi README)."
