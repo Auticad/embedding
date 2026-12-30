@@ -36,7 +36,7 @@ EMBEDDING è un'applicazione **didattica** per chi vuole vedere cosa succede den
 | **Mappa per significato** *(sperimentale)* | Scegli tu gli assi con due frasi come poli («cucina» ⟷ «astronomia»): la posizione di un chunk dice a quale polo è più vicino. Diciotto esempi spiegati e avvisi su assi correlati e poli troppo simili. |
 | **Due indici vettoriali** | PostgreSQL con **pgvector** (fonte di verità, indice HNSW coseno) e **Qdrant** come indice secondario selezionabile, per confrontarli. |
 | **Misura** | Benchmark di richiamo e latenza al variare di `ef_search`; valutazione del recupero con domande e documento atteso (Hit@1, Hit@3, Hit@k, MRR). |
-| **Sicurezza di base** | Sessione a cookie con CSRF, controllo di accesso *dentro* la query vettoriale, limiti di frequenza, segreti come Docker secrets. |
+| **Sicurezza di base** | Sessione a cookie con CSRF, controllo di accesso *dentro* la query vettoriale, limiti di frequenza, password come Docker secrets, chiavi API dalle variabili d'ambiente. |
 
 ## Screenshot
 
@@ -237,7 +237,8 @@ Misura se il documento atteso compare tra i primi risultati (Hit@k) e con quale 
 
 ## Sicurezza
 
-- Password degli utenti in hash BCrypt; chiave OpenAI e password di servizio come Docker secrets, mai nel database né nel repository.
+- Password degli utenti in hash BCrypt; password di servizio come Docker secrets, mai nel database né nel repository.
+- Chiavi API (OpenAI e Anthropic) lette dalle variabili d'ambiente del computer, mai salvate nel progetto. Dentro il contenitore restano visibili a chi può usare Docker sullo stesso computer (`docker inspect`): è un compromesso accettato per l'uso locale.
 - Il filtro per proprietario è dentro la query vettoriale e ripetuto quando i chunk sono riletti dal database.
 - Sessione con cookie `HttpOnly`, protezione CSRF, limiti di frequenza su accesso, chat e caricamenti.
 - Le risposte della chat sono rese in Markdown **senza interpretare HTML grezzo** e senza caricare immagini da siti esterni.

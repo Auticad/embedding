@@ -81,7 +81,7 @@ footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line);
 <div class="warn">Gli screenshot usano sei documenti d'esempio scritti per il progetto e la <strong>modalità demo</strong> senza chiave OpenAI: le risposte sono estratti dei passaggi e la qualità del recupero non è rappresentativa.</div>
 
 <h2 id="avvio">Avvio rapido</h2>
-<p>Serve Docker con Compose. La chiave OpenAI è facoltativa: senza, l'app parte in modalità demo.</p>
+<p>Serve Docker con Compose. La chiave OpenAI (variabile d'ambiente <code>OPENAI_API_KEY</code>) è facoltativa: senza, si attiva la modalità demo nel file <code>.env</code>, come spiega il README.</p>
 <pre>git clone https://github.com/Auticad/embedding.git
 cd embedding
 ./scripts/init-secrets.sh        # Windows: .\scripts\init-secrets.ps1
